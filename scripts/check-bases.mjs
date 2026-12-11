@@ -53,8 +53,8 @@ function buildAndVerify(base) {
     const html = fs.readFileSync(file, 'utf8');
     const relFile = path.relative(distDir, file);
 
-    // Privacy & anti-disclosure checks
-    if (/manasiyasahal98@gmail\.com|linkedin\.com/i.test(html)) {
+    // Privacy & anti-disclosure checks (contact channels allowed only on /contact/)
+    if (relFile !== 'contact/index.html' && /manasiyasahal98@gmail\.com|linkedin\.com/i.test(html)) {
       throw new Error(`Disallowed contact link leaked in ${relFile}`);
     }
     if (/\b(chatgpt|claude|gemini|copilot|antigravity|llm|ai-generated|ai-assisted|prompt engineering)\b/i.test(html)) {
@@ -66,7 +66,13 @@ function buildAndVerify(base) {
       if (target === '#' || target === '') {
         throw new Error(`Placeholder href/src "${target}" in ${relFile}`);
       }
-      if (target.startsWith('#') || target.startsWith('http://') || target.startsWith('https://') || target.startsWith('data:')) {
+      if (
+        target.startsWith('#') ||
+        target.startsWith('http://') ||
+        target.startsWith('https://') ||
+        target.startsWith('mailto:') ||
+        target.startsWith('data:')
+      ) {
         continue;
       }
       if (normalizedBase && target.startsWith('/') && !target.startsWith(`${normalizedBase}/`) && target !== normalizedBase) {
