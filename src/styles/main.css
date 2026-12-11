@@ -286,13 +286,16 @@
   }
 
   .poster-box img {
-    display: block;
     width: 100%;
     height: auto;
     border-radius: var(--radius-sm);
   }
 
   .theme-img-dark {
+    display: none;
+  }
+
+  :root[data-theme='light'] .theme-img-dark {
     display: none;
   }
 
