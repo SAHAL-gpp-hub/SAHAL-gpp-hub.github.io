@@ -2,26 +2,26 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const surfaceTokens = [
-  { name: '--bg', desc: 'Page canvas' },
-  { name: '--surface', desc: 'Card surface' },
-  { name: '--raised', desc: 'Elevated strip / footer' },
-  { name: '--rule', desc: 'Hairline divider' },
-  { name: '--border-interactive', desc: 'Interactive control border (>= 3.12:1)' },
-  { name: '--text', desc: 'Primary copy ink' },
-  { name: '--muted', desc: 'Secondary copy ink' },
+  { name: '--bg', hex: '#F7F5F0 / #0C0D0F', desc: 'Page canvas' },
+  { name: '--surface', hex: '#FFFFFF / #131518', desc: 'Card surface' },
+  { name: '--raised', hex: '#EFECE4 / #1A1D21', desc: 'Elevated strip / footer' },
+  { name: '--rule', hex: '#DDD8CC / #2A2E34', desc: 'Hairline divider' },
+  { name: '--border-interactive', hex: '#848589 / #676A6F', desc: 'Control border (>= 3.12:1)' },
+  { name: '--text', hex: '#16171A / #ECEAE4', desc: 'Primary copy ink' },
+  { name: '--muted', hex: '#62666D / #9A9EA5', desc: 'Secondary copy ink' },
 ];
 
 const projectInks = [
-  { name: '--ink-plant', label: 'Living Plant' },
-  { name: '--ink-plant-clay', label: 'Living Plant (Clay)' },
-  { name: '--ink-bind', label: 'BindPoint' },
-  { name: '--ink-iqra', label: 'Iqra SMS' },
-  { name: '--ink-sim', label: 'SimOffice' },
-  { name: '--ink-sim-amber', label: 'SimOffice (Amber)' },
-  { name: '--ink-crawl', label: 'HalfBlockCrawl' },
-  { name: '--ink-threat', label: 'ThreatWatch' },
-  { name: '--ink-gait', label: 'Gait Wearable' },
-  { name: '--ink-expense', label: 'Expense Tracker' },
+  { name: '--ink-plant', hex: '#467437 / #5E9B4A', label: 'Living Plant' },
+  { name: '--ink-plant-clay', hex: '#9F5634 / #D97F54', label: 'Living Plant (Clay)' },
+  { name: '--ink-bind', hex: '#BE326C / #D45C8D', label: 'BindPoint' },
+  { name: '--ink-iqra', hex: '#905F19 / #B7791F', label: 'Iqra SMS' },
+  { name: '--ink-sim', hex: '#2F5BEA / #5C7FEF', label: 'SimOffice' },
+  { name: '--ink-sim-amber', hex: '#8C6200 / #E0A100', label: 'SimOffice (Amber)' },
+  { name: '--ink-crawl', hex: '#AC4E13 / #E8772E', label: 'HalfBlockCrawl' },
+  { name: '--ink-threat', hex: '#CF1D23 / #E75357', label: 'ThreatWatch' },
+  { name: '--ink-gait', hex: '#0D7575 / #12A4A4', label: 'Gait Wearable' },
+  { name: '--ink-expense', hex: '#555960 / #9A9EA5', label: 'Expense Tracker' },
 ];
 ---
 
@@ -43,6 +43,7 @@ const projectInks = [
             <span class="swatch-chip" style={`background: var(${t.name});`} aria-hidden="true" />
             <div>
               <code>{t.name}</code>
+              <div style="font-size: 12px; font-family: var(--font-mono); color: var(--muted);">{t.hex}</div>
               <div style="font-size: 13px; color: var(--muted);">{t.desc}</div>
             </div>
           </div>
@@ -63,6 +64,7 @@ const projectInks = [
               <div>
                 <code>{p.name}</code>
               </div>
+              <div style="font-size: 12px; font-family: var(--font-mono); color: var(--muted);">{p.hex}</div>
             </div>
           </div>
         ))

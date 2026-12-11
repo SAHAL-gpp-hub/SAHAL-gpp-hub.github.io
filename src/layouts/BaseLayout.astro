@@ -58,17 +58,19 @@ const canonicalUrl = new URL(canonicalPath, Astro.site).toString();
       <div class="wrap header-inner">
         <a class="brand-link" href={withBase('/')}>Sahal Mansiya</a>
         <nav class="nav-cluster" aria-label="Primary navigation">
-          {
-            navItems.map((item) => (
-              <a
-                class="nav-link"
-                href={item.href}
-                aria-current={currentPath === item.href ? 'page' : undefined}
-              >
-                {item.label}
-              </a>
-            ))
-          }
+          <div class="nav-links">
+            {
+              navItems.map((item) => (
+                <a
+                  class="nav-link"
+                  href={item.href}
+                  aria-current={currentPath === item.href ? 'page' : undefined}
+                >
+                  {item.label}
+                </a>
+              ))
+            }
+          </div>
           <button
             type="button"
             id="theme-toggle"

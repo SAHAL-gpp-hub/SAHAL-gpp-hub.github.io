@@ -15,7 +15,7 @@ const includeStubsInSitemap = process.env.INCLUDE_STUBS_IN_SITEMAP === 'true';
 export default defineConfig({
   site,
   ...(base ? { base } : {}),
-  trailingSlash: 'always',
+  trailingSlash: 'ignore',
   build: {
     format: 'directory',
   },
