@@ -57,7 +57,7 @@ const projects = defineCollection({
     verifiedCommit: z.string().min(7).optional(),
     repoWithheldNote: z.string().optional(),
     statusChip: z.object({
-      label: z.enum(['LIVE DEMO', 'PROTOTYPE', 'SPEC-FIRST', 'IN DEVELOPMENT', 'EXAMPLE']),
+      label: z.enum(['COMPLETE', 'LIVE DEMO', 'PROTOTYPE', 'SPEC-FIRST', 'IN DEVELOPMENT', 'EXAMPLE']),
       confirmedBy: z.string().optional(),
       confirmedOn: isoDateString.optional(),
     }),
