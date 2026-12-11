@@ -28,6 +28,7 @@ jobs:
         run: |
           npm run check:evidence
           npm run test:evidence
+          npm run test:provenance
 
       - name: Run token contrast and asset audit
         run: |

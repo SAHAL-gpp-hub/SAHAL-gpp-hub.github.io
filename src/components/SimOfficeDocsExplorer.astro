@@ -1,0 +1,93 @@
+---
+interface SpecGroup {
+  readonly category: 'client' | 'server' | 'isolation';
+  readonly area: string;
+  readonly modules: string;
+  readonly status: string;
+}
+
+const SPEC_ITEMS: readonly SpecGroup[] = [
+  {
+    category: 'client',
+    area: '3D Client Workspace (Specified)',
+    modules: '@babylonjs/core ^7.54.3, loaders, materials, sceneBuilder.ts, React + Zustand',
+    status: 'Engine verified in client/package.json; live interactive runtime unverified.',
+  },
+  {
+    category: 'client',
+    area: 'Realtime Multiplayer Sync (Specified)',
+    modules: 'colyseus.js ^0.15.28 connected to Colyseus TeamRoom state patches',
+    status: 'TeamRoom.ts#L62 currently trusts client movement without server validation.',
+  },
+  {
+    category: 'server',
+    area: 'NestJS Session & Persistence Layer (Specified)',
+    modules: 'NestJS API, Kysely / PostgreSQL, Redis, 14-document architecture suite (docs/README.md)',
+    status: 'Committed test_output.txt records 3 failed DI suites out of 11; 0 CI workflows.',
+  },
+  {
+    category: 'isolation',
+    area: 'Container & Sandbox Orchestrator (Specified)',
+    modules: 'sandbox-orchestrator (dockerode), gvisor.provider.ts',
+    status: 'gvisor.provider.spec.ts uses mocked fetch; isolation runtime drills unverified.',
+  },
+];
+---
+
+<section class="card" aria-labelledby="spec-explorer-heading">
+  <div class="stage-header">
+    <h2 id="spec-explorer-heading" style="font-size: 28px;">
+      Specification Explorer (No 3D Cutaway — Runtime Unverified)
+    </h2>
+    <span class="chip" style="border-style: dashed;">SPEC-FIRST</span>
+  </div>
+  <p class="limit-note">
+    SimOffice remains specification-first and unpinned: runtime drills, server-authoritative
+    movement, and container isolation are unverified, so a 3D cutaway is intentionally omitted.
+  </p>
+
+  <div class="actions-row" role="group" aria-label="Filter SimOffice architecture areas">
+    <button type="button" class="btn btn-outline" data-spec-filter="all" aria-pressed="true">
+      All (4)
+    </button>
+    <button type="button" class="btn btn-outline" data-spec-filter="client" aria-pressed="false">
+      Client
+    </button>
+    <button type="button" class="btn btn-outline" data-spec-filter="server" aria-pressed="false">
+      Server
+    </button>
+    <button type="button" class="btn btn-outline" data-spec-filter="isolation" aria-pressed="false">
+      Isolation
+    </button>
+  </div>
+
+  <div id="spec-explorer-list" class="row-grid" style="margin-top: 14px;">
+    {
+      SPEC_ITEMS.map((item) => (
+        <article class="stage-card" data-spec-cat={item.category}>
+          <h3 style="font-size: 20px; color: var(--ink-sim);">{item.area}</h3>
+          <p class="prose" style="font-size: 14px;">
+            <strong>Verified Components:</strong> <code>{item.modules}</code>
+          </p>
+          <p class="limit-note">{item.status}</p>
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<script>
+  const filterBtns = document.querySelectorAll<HTMLButtonElement>('[data-spec-filter]');
+  const specCards = document.querySelectorAll<HTMLElement>('[data-spec-cat]');
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const cat = btn.dataset.specFilter ?? 'all';
+      filterBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      specCards.forEach((card) => {
+        const match = cat === 'all' || card.dataset.specCat === cat;
+        card.hidden = !match;
+      });
+    });
+  });
+</script>

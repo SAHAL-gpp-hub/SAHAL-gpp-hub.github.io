@@ -11,16 +11,19 @@
     "astro": "astro",
     "check:evidence": "node --experimental-strip-types scripts/check-evidence.ts",
     "test:evidence": "node --experimental-strip-types --test scripts/check-evidence.test.ts",
+    "test:provenance": "node --experimental-strip-types --test scripts/check-provenance.test.ts",
     "test:tokens": "node scripts/check-tokens.mjs",
     "test:assets": "node scripts/check-assets.mjs",
     "test:bases": "node scripts/check-bases.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.7",
-    "astro": "7.5.0"
+    "astro": "7.5.0",
+    "three": "0.187.0"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
+    "@types/three": "0.187.0",
     "typescript": "6.0.3"
   }
 }

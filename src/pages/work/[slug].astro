@@ -3,6 +3,9 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProjectGlyph from '../../components/ProjectGlyph.astro';
 import ThemedDiagram from '../../components/ThemedDiagram.astro';
+import LivingPlantTwin from '../../components/LivingPlantTwin.astro';
+import HalfBlockCrawlComparator from '../../components/HalfBlockCrawlComparator.astro';
+import SimOfficeDocsExplorer from '../../components/SimOfficeDocsExplorer.astro';
 import { withBase } from '../../lib/paths';
 
 export async function getStaticPaths() {
@@ -48,19 +51,30 @@ const pageTitle = `${data.metaTitle ?? data.title} — Sahal Mansiya`;
   </div>
   <p class="prose" style="margin-top: 12px;">{data.tagline}</p>
 
-  {lightDiagram && darkDiagram && (
-    <figure class="poster-box" style="margin-top: 20px;">
-      <ThemedDiagram
-        lightSrc={lightDiagram.src}
-        darkSrc={darkDiagram.src}
-        alt={lightDiagram.alt}
-        loading="eager"
-      />
-      <figcaption class="fig-key">
-        {data.demo.note ?? `Schematic diagram for ${data.title} (commit ${data.verifiedCommit ?? 'verified'}).`}
-      </figcaption>
-    </figure>
-  )}
+  {
+    data.slug === 'living-plant' ? (
+      <LivingPlantTwin />
+    ) : (
+      lightDiagram &&
+      darkDiagram && (
+        <figure class="poster-box" style="margin-top: 20px;">
+          <ThemedDiagram
+            lightSrc={lightDiagram.src}
+            darkSrc={darkDiagram.src}
+            alt={lightDiagram.alt}
+            loading="eager"
+          />
+          <figcaption class="fig-key">
+            {data.demo.note ??
+              `Schematic diagram for ${data.title} (commit ${data.verifiedCommit ?? 'verified'}).`}
+          </figcaption>
+        </figure>
+      )
+    )
+  }
+
+  {data.slug === 'halfblockcrawl' && <HalfBlockCrawlComparator />}
+  {data.slug === 'simoffice' && <SimOfficeDocsExplorer />}
 
   <section class="card" aria-labelledby="claims-heading">
     <h2 id="claims-heading" style="font-size: 28px;">Verified Evidence &amp; Scope</h2>

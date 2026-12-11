@@ -1,0 +1,241 @@
+---
+import ThemedDiagram from './ThemedDiagram.astro';
+import {
+  PROVENANCE_STATES,
+  SIMULATED_SESSION,
+  evaluateThresholds,
+} from '../three/living-plant/provenance';
+
+const badge = PROVENANCE_STATES.SIMULATED;
+const initial = SIMULATED_SESSION[0]!;
+const initialEval = evaluateThresholds(initial);
+---
+
+<section class="card" aria-labelledby="twin-heading">
+  <div class="stage-header">
+    <h2 id="twin-heading" style="font-size: 28px;">Interactive Digital Twin</h2>
+    <span class="chip" style={`border-style: ${badge.borderStyle};`}>
+      {badge.glyph} {badge.label}
+    </span>
+  </div>
+  <p class="limit-note" role="status">
+    <strong>{badge.label}:</strong> {badge.banner}
+  </p>
+
+  <div
+    id="living-plant-viewport"
+    class="poster-box"
+    style="margin-top: 14px; min-height: 280px;"
+  >
+    <ThemedDiagram
+      lightSrc="/diagrams/living-plant-light.svg"
+      darkSrc="/diagrams/living-plant-dark.svg"
+      alt="Living Plant circuit and dataflow diagram: GPIO 34 ADC1 60 ms pulse to Node.js WebSocket and OLS prediction."
+      loading="eager"
+    />
+  </div>
+
+  <p id="twin-status-msg" class="fig-key" aria-live="polite">
+    Static schematic loaded. Click "Load interactive 3D twin" to mount the WebGL scene (wheel zoom
+    disabled so page scroll stays responsive).
+  </p>
+
+  <div class="actions-row">
+    <button type="button" id="load-twin-btn" class="btn btn-outline">
+      Load interactive 3D twin
+    </button>
+    <button type="button" id="reset-twin-btn" class="btn btn-outline" hidden>
+      Reset view (Esc)
+    </button>
+    <button type="button" id="unload-twin-btn" class="btn btn-outline" hidden>
+      Show static diagram
+    </button>
+  </div>
+
+  <div style="margin-top: 18px;">
+    <label for="twin-scrubber" style="display: block; font-size: 14px; font-weight: 500;">
+      Simulated session timeline (<span id="twin-step-label">{initial.stepLabel}</span>):
+    </label>
+    <input
+      id="twin-scrubber"
+      type="range"
+      min="0"
+      max={String(SIMULATED_SESSION.length - 1)}
+      value="0"
+      style="width: 100%; max-width: 420px; margin-top: 6px; min-height: 44px;"
+    />
+  </div>
+
+  <dl
+    id="twin-readings-list"
+    class="token-grid"
+    style="margin-top: 12px;"
+    aria-label="Simulated telemetry readings"
+  >
+    <div class="swatch">
+      <div>
+        <dt style="font-size: 12px; color: var(--muted);">Soil Moisture (ADC1 GPIO 34)</dt>
+        <dd id="val-soil" style="margin: 0; font-family: var(--font-mono);">
+          {initial.soilMoisturePct}% {initialEval.soilWarningLed ? '(YELLOW LED <45%)' : '(OK)'}
+        </dd>
+      </div>
+    </div>
+    <div class="swatch">
+      <div>
+        <dt style="font-size: 12px; color: var(--muted);">Tank Level (HW-038 GPIO 35)</dt>
+        <dd id="val-tank" style="margin: 0; font-family: var(--font-mono);">
+          {initial.tankLevelPct}% {initialEval.tankCriticalLed ? '(RED LED <=15%)' : '(OK)'}
+        </dd>
+      </div>
+    </div>
+    <div class="swatch">
+      <div>
+        <dt style="font-size: 12px; color: var(--muted);">DHT11 (GPIO 27)</dt>
+        <dd id="val-dht" style="margin: 0; font-family: var(--font-mono);">
+          {initial.tempC} C &middot; {initial.humidityPct}% RH
+        </dd>
+      </div>
+    </div>
+    <div class="swatch">
+      <div>
+        <dt style="font-size: 12px; color: var(--muted);">OLS Dry-Time Estimate</dt>
+        <dd id="val-ols" style="margin: 0; font-family: var(--font-mono);">
+          dry in {initial.dryInHours} h (SIMULATED)
+        </dd>
+      </div>
+    </div>
+  </dl>
+
+  <div style="margin-top: 18px;">
+    <p style="font-size: 14px; font-weight: 500; margin-bottom: 8px;">
+      Inspect Rig Components (Keyboard &amp; 3D Hotspots):
+    </p>
+    <div class="actions-row" role="group" aria-label="Living Plant component hotspots">
+      <button type="button" class="btn btn-outline" data-hotspot="probe">Soil Probe</button>
+      <button type="button" class="btn btn-outline" data-hotspot="tank_shell">Tank (HW-038)</button>
+      <button type="button" class="btn btn-outline" data-hotspot="board">ESP32 + LEDs</button>
+      <button type="button" class="btn btn-outline" data-hotspot="dht">DHT11</button>
+      <button type="button" class="btn btn-outline" data-hotspot="plant">Plant Canopy</button>
+    </div>
+    <p id="hotspot-detail" class="limit-note" aria-live="polite">
+      Select any component button above to inspect pin mapping and threshold behavior.
+    </p>
+  </div>
+</section>
+
+<script>
+  import {
+    SIMULATED_SESSION,
+    evaluateThresholds,
+    type SimulatedReading,
+  } from '../three/living-plant/provenance';
+  import type { HotspotId, TwinHandle } from '../three/living-plant/scene';
+
+  const HOTSPOT_TEXT: Record<HotspotId, string> = {
+    probe: 'Soil Probe (ADC1 GPIO 34 · Power GPIO 25): Pulsed 60 ms every 2 s to reduce electrolysis.',
+    tank_shell: 'Reservoir Tank (HW-038 GPIO 35): Monitor-only level check; red LED at <= 15%.',
+    board: 'ESP32 Controller + LEDs: 2 s WebSocket heartbeat; yellow LED < 45% soil, red <= 15% tank.',
+    dht: 'DHT11 Sensor (GPIO 27): Ambient temperature and humidity reported every 2 s.',
+    plant: 'Plant Canopy: Labelled visual metaphor — leaf desaturation reflects soil < 45% in simulation.',
+  };
+
+  const viewport = document.getElementById('living-plant-viewport');
+  const loadBtn = document.getElementById('load-twin-btn') as HTMLButtonElement | null;
+  const resetBtn = document.getElementById('reset-twin-btn') as HTMLButtonElement | null;
+  const unloadBtn = document.getElementById('unload-twin-btn') as HTMLButtonElement | null;
+  const scrubber = document.getElementById('twin-scrubber') as HTMLInputElement | null;
+  const stepLabel = document.getElementById('twin-step-label');
+  const statusMsg = document.getElementById('twin-status-msg');
+  const hotspotDetail = document.getElementById('hotspot-detail');
+  const valSoil = document.getElementById('val-soil');
+  const valTank = document.getElementById('val-tank');
+  const valDht = document.getElementById('val-dht');
+  const valOls = document.getElementById('val-ols');
+
+  const initialHtml = viewport ? viewport.innerHTML : '';
+  let twin: TwinHandle | null = null;
+  let currentReading: SimulatedReading = SIMULATED_SESSION[0]!;
+
+  function renderTextReadings(reading: SimulatedReading) {
+    currentReading = reading;
+    const ev = evaluateThresholds(reading);
+    if (stepLabel) stepLabel.textContent = reading.stepLabel;
+    if (valSoil) {
+      valSoil.textContent = `${reading.soilMoisturePct}% ${ev.soilWarningLed ? '(YELLOW LED <45%)' : '(OK)'}`;
+    }
+    if (valTank) {
+      valTank.textContent = `${reading.tankLevelPct}% ${ev.tankCriticalLed ? '(RED LED <=15%)' : '(OK)'}`;
+    }
+    if (valDht) valDht.textContent = `${reading.tempC} C · ${reading.humidityPct}% RH`;
+    if (valOls) valOls.textContent = `dry in ${reading.dryInHours} h (SIMULATED)`;
+    twin?.updateReading(reading);
+  }
+
+  scrubber?.addEventListener('input', () => {
+    const idx = Number(scrubber.value);
+    const reading = SIMULATED_SESSION[idx] ?? SIMULATED_SESSION[0]!;
+    renderTextReadings(reading);
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-hotspot]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.hotspot as HotspotId;
+      if (hotspotDetail) hotspotDetail.textContent = HOTSPOT_TEXT[id];
+      twin?.focusPart(id);
+    });
+  });
+
+  loadBtn?.addEventListener('click', async () => {
+    if (!viewport || twin) return;
+    loadBtn.disabled = true;
+    if (statusMsg) statusMsg.textContent = 'Loading Three.js scene...';
+    try {
+      const { mountLivingPlantScene } = await import('../three/living-plant/scene');
+      viewport.style.height = '340px';
+      twin = mountLivingPlantScene(viewport, currentReading, (partId) => {
+        if (hotspotDetail) hotspotDetail.textContent = HOTSPOT_TEXT[partId];
+      });
+      if (statusMsg) {
+        statusMsg.textContent = `Interactive 3D twin active (${twin.getTriangleCount()} triangles rendered, orbit +/-35 deg, wheel zoom disabled).`;
+      }
+      loadBtn.hidden = true;
+      if (resetBtn) resetBtn.hidden = false;
+      if (unloadBtn) unloadBtn.hidden = false;
+    } catch {
+      viewport.innerHTML = initialHtml;
+      viewport.style.height = '';
+      if (statusMsg) {
+        statusMsg.textContent =
+          'WebGL is unavailable in this browser; showing static schematic diagram and simulated readings.';
+      }
+      loadBtn.disabled = false;
+    }
+  });
+
+  resetBtn?.addEventListener('click', () => {
+    twin?.resetView();
+    if (hotspotDetail) hotspotDetail.textContent = 'Camera view reset.';
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && twin) {
+      twin.resetView();
+      if (hotspotDetail) hotspotDetail.textContent = 'Camera view reset (Esc).';
+    }
+  });
+
+  unloadBtn?.addEventListener('click', () => {
+    if (!viewport || !twin) return;
+    twin.dispose();
+    twin = null;
+    viewport.innerHTML = initialHtml;
+    viewport.style.height = '';
+    if (loadBtn) {
+      loadBtn.hidden = false;
+      loadBtn.disabled = false;
+    }
+    if (resetBtn) resetBtn.hidden = true;
+    if (unloadBtn) unloadBtn.hidden = true;
+    if (statusMsg) statusMsg.textContent = 'Static schematic restored and WebGL resources disposed.';
+  });
+</script>
