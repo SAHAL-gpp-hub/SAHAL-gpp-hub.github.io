@@ -1,0 +1,69 @@
+{
+  "slug": "living-plant",
+  "order": 1,
+  "title": "Living Plant",
+  "tagline": "ESP32 monitor-only soil, tank, and ambient telemetry with a simulated 3D twin.",
+  "tier": "flagship",
+  "stages": ["sensor", "firmware", "server", "screen"],
+  "inkVar": "--ink-plant",
+  "glyph": "leaf-probe",
+  "pattern": "solid",
+  "published": true,
+  "verifiedCommit": "5838175",
+  "statusChip": {
+    "label": "PROTOTYPE",
+    "confirmedBy": "Sahal Mansiya",
+    "confirmedOn": "2026-12-10"
+  },
+  "demo": {
+    "kind": "simulated",
+    "note": "SIMULATED interactive twin (no hardware recording linked)"
+  },
+  "lastReviewed": "2026-12-11",
+  "linksVerifiedAt": "2026-12-11T08:00:00Z",
+  "contactVerifiedAt": "2026-12-11T08:00:00Z",
+  "claims": [
+    {
+      "id": "LP-001",
+      "text": "ESP32 monitor-only firmware pulses resistive soil probe power on GPIO 25 for 60 ms every 2 s and reads ADC1 (GPIO 34), HW-038 tank level (GPIO 35), and DHT11 (GPIO 27).",
+      "evidence": "V",
+      "status": "published",
+      "sourceRef": "living_plant_esp32.ino@5838175#L35-L47",
+      "verifiedOn": "2026-12-10"
+    },
+    {
+      "id": "LP-002",
+      "text": "Node.js http + ws server stores 7-day JSON history, predicts 'dry in X h' via OLS (>=10 points spanning >=10 min in 1 h), and sends Telegram alerts with a 3 h cooldown.",
+      "evidence": "V",
+      "status": "published",
+      "sourceRef": "server/src/predict.js@5838175#L22-L72",
+      "verifiedOn": "2026-12-10"
+    },
+    {
+      "id": "LP-003",
+      "text": "Strictly monitor-only (zero pump or automatic watering in firmware or server); threshold LEDs warn below 45% soil moisture (yellow) and at or below 15% tank level (red).",
+      "evidence": "V",
+      "status": "published",
+      "sourceRef": "living_plant_esp32.ino@5838175#L145-L152",
+      "verifiedOn": "2026-12-10"
+    }
+  ],
+  "limitations": [
+    "Interactive 3D HUD is SIMULATED via scripts/simulate-device.js; plant species and a verified hardware session recording remain open (LP-004).",
+    "7 node:test prediction cases exist in server/test/predict.test.js but run manually with 0 CI workflows."
+  ],
+  "stack": ["ESP32 Arduino", "Node.js (http + ws)", "OLS Regression", "Three.js"],
+  "images": [
+    {
+      "src": "/posters/living-plant-poster.svg",
+      "alt": "Botanical plate schematic: GPIO 34 ADC1 60 ms pulse to Node.js WebSocket and OLS prediction.",
+      "category": "poster"
+    }
+  ],
+  "models3d": [],
+  "timeSensitiveMetrics": [],
+  "links": [
+    { "label": "Case Study", "url": "/work/living-plant/", "kind": "internal" },
+    { "label": "Source", "url": "https://github.com/SAHAL-gpp-hub/living-plant", "kind": "repo" }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "slug": "bindpoint",
+  "order": 2,
+  "title": "BindPoint",
+  "tagline": "FastAPI and React print workflow with server-side PyMuPDF geometry pricing and unique UTR verification.",
+  "tier": "flagship",
+  "stages": ["server", "screen"],
+  "inkVar": "--ink-bind",
+  "glyph": "crop-marks",
+  "pattern": "ticked",
+  "published": true,
+  "verifiedCommit": "fba97a9",
+  "statusChip": {
+    "label": "LIVE DEMO",
+    "confirmedBy": "Sahal Mansiya",
+    "confirmedOn": "2026-12-10"
+  },
+  "demo": {
+    "kind": "none",
+    "note": "Live web app on Vercel + Render (free tier sleeps when idle)"
+  },
+  "lastReviewed": "2026-12-11",
+  "linksVerifiedAt": "2026-12-11T08:00:00Z",
+  "contactVerifiedAt": "2026-12-11T08:00:00Z",
+  "claims": [
+    {
+      "id": "BP-001",
+      "text": "PyMuPDF checks A4 page count and geometry (pdf.py), FastAPI calculates pricing solely on the server (pricing.py), and ReportLab generates printable PDF receipts (receipt.py).",
+      "evidence": "V",
+      "status": "published",
+      "sourceRef": "backend/app/core/pricing.py@fba97a9",
+      "verifiedOn": "2026-12-10"
+    },
+    {
+      "id": "BP-002",
+      "text": "Manual UPI flow generates upi:// deep links and QR codes (Step5Payment.tsx) gated by unique 12-digit UTR checks (payments.py), alongside 26 static pytest cases (0 test CI).",
+      "evidence": "V",
+      "status": "published",
+      "sourceRef": "backend/app/api/v1/payments.py@fba97a9",
+      "verifiedOn": "2026-12-10"
+    },
+    {
+      "id": "BP-003",
+      "text": "Live frontend at bind-point.vercel.app (260 ms warm) connects to Render backend (/api/v1/admin/auth/me returning HTTP 401 unauthenticated at 311 ms warm).",
+      "evidence": "V",
+      "status": "published",
+      "sourceRef": "demo-health.md (2026-12-10 retest)",
+      "verifiedOn": "2026-12-10"
+    }
+  ],
+  "limitations": [
+    "UPI payments require manual 12-digit UTR verification without automated bank webhook callbacks; no packing slips or manifests.",
+    "Free Render backend sleeps after idle periods (>15 min spin-down behavior unverified)."
+  ],
+  "stack": ["FastAPI", "PyMuPDF", "ReportLab", "React", "TypeScript"],
+  "images": [
+    {
+      "src": "/posters/bindpoint-poster.svg",
+      "alt": "Print proof strip schematic: Upload PDF to PyMuPDF check, server pricing, ReportLab receipt, and 12-digit UTR gate.",
+      "category": "poster"
+    }
+  ],
+  "models3d": [],
+  "timeSensitiveMetrics": [],
+  "links": [
+    { "label": "Case Study", "url": "/work/bindpoint/", "kind": "internal" },
+    { "label": "Source", "url": "https://github.com/SAHAL-gpp-hub/BindPoint", "kind": "repo" },
+    { "label": "Live Demo", "url": "https://bind-point.vercel.app", "kind": "demo" }
+  ]
+}

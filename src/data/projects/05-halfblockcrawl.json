@@ -1,0 +1,45 @@
+{
+  "slug": "halfblockcrawl",
+  "order": 5,
+  "title": "HalfBlockCrawl",
+  "tagline": "Minecraft 1.21.1 Fabric mod applying a 0.6 x 0.5 crawl hitbox with server overhead clearance validation.",
+  "tier": "standard",
+  "stages": ["screen"],
+  "inkVar": "--ink-crawl",
+  "glyph": "pose-bracket",
+  "pattern": "step-hatch",
+  "published": true,
+  "verifiedCommit": "e32e1ab",
+  "statusChip": {
+    "label": "PROTOTYPE",
+    "confirmedBy": "Sahal Mansiya",
+    "confirmedOn": "2026-12-10"
+  },
+  "demo": {
+    "kind": "none"
+  },
+  "lastReviewed": "2026-12-11",
+  "linksVerifiedAt": "2026-12-11T08:00:00Z",
+  "contactVerifiedAt": "2026-12-11T08:00:00Z",
+  "claims": [
+    {
+      "id": "HC-001",
+      "text": "Mixin sets EntityPose.SWIMMING to 0.6 x 0.5 hitbox (0.4 eye height) with a 0.6 server-clamped speed multiplier, 100 ms debounce, and server canChangeIntoPose(STANDING) clearance checks; CI build.yml passes on JDK 25.",
+      "evidence": "V",
+      "status": "published",
+      "sourceRef": "PlayerEntityPoseMixin.java@e32e1ab#L60-L71",
+      "verifiedOn": "2026-12-10"
+    }
+  ],
+  "limitations": [
+    "Compiled cleanly in CI (run 29393531253), while live in-game video footage and CC0-1.0 scratch reference licensing review remain pending (HC-002)."
+  ],
+  "stack": ["Java 21", "Fabric 1.21.1", "Mixin", "GitHub Actions"],
+  "images": [],
+  "models3d": [],
+  "timeSensitiveMetrics": [],
+  "links": [
+    { "label": "Case Study", "url": "/work/halfblockcrawl/", "kind": "internal" },
+    { "label": "Source", "url": "https://github.com/SAHAL-gpp-hub/halfcrawlblock-mc-mod", "kind": "repo" }
+  ]
+}

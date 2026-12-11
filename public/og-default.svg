@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Sahal Mansiya Engineering Portfolio Open Graph Card">
+  <rect width="1200" height="630" fill="#0C0D0F" />
+  <rect x="40" y="40" width="1120" height="550" rx="8" fill="#131518" stroke="#2A2E34" />
+  <text x="84" y="124" fill="#9A9EA5" font-family="ui-monospace, Menlo, monospace" font-size="22">SAHAL MANSIYA // ENGINEERING PORTFOLIO</text>
+  <text x="84" y="250" fill="#ECEAE4" font-family="Georgia, serif" font-size="76">Sensor, firmware, server, screen.</text>
+  <text x="84" y="328" fill="#ECEAE4" font-family="Georgia, serif" font-style="italic" font-size="52">I build what happens between them.</text>
+  <line x1="84" y1="394" x2="1116" y2="394" stroke="#2A2E34" stroke-width="2" />
+  <text x="84" y="454" fill="#9A9EA5" font-family="sans-serif" font-size="24">Information Technology diploma student at Government Polytechnic, Palanpur.</text>
+  <text x="84" y="520" fill="#5E9B4A" font-family="ui-monospace, Menlo, monospace" font-size="20">01 SENSOR  -&gt;  02 FIRMWARE  -&gt;  03 SERVER  -&gt;  04 SCREEN</text>
+</svg>

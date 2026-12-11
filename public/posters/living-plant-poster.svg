@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" width="720" height="260" role="img" aria-label="Living Plant schematic poster">
+  <rect x="0.5" y="0.5" width="719" height="259" rx="6" fill="#131518" stroke="#5E9B4A" stroke-opacity="0.55" />
+  <line x1="24" y1="54" x2="696" y2="54" stroke="#2A2E34" stroke-width="1" />
+  <text x="24" y="36" fill="#ECEAE4" font-family="ui-monospace, Menlo, monospace" font-size="13">PLATE 01 // LIVING PLANT · SIMULATED TWIN POSTER</text>
+  <text x="530" y="36" fill="#5E9B4A" font-family="ui-monospace, Menlo, monospace" font-size="12">MONITOR-ONLY (NO PUMP)</text>
+
+  <rect x="28" y="82" width="144" height="106" rx="4" fill="#1A1D21" stroke="#5E9B4A" />
+  <text x="42" y="108" fill="#5E9B4A" font-family="ui-monospace, Menlo, monospace" font-size="12">01 SENSOR</text>
+  <text x="42" y="132" fill="#ECEAE4" font-family="ui-monospace, Menlo, monospace" font-size="12">Soil ADC1 GPIO34</text>
+  <text x="42" y="152" fill="#9A9EA5" font-family="ui-monospace, Menlo, monospace" font-size="11">HW-038 GPIO35</text>
+  <text x="42" y="170" fill="#9A9EA5" font-family="ui-monospace, Menlo, monospace" font-size="11">DHT11 GPIO27</text>
+
+  <line x1="172" y1="135" x2="206" y2="135" stroke="#5E9B4A" stroke-width="2" />
+  <polygon points="206,130 214,135 206,140" fill="#5E9B4A" />
+
+  <rect x="214" y="82" width="144" height="106" rx="4" fill="#1A1D21" stroke="#D97F54" />
+  <text x="228" y="108" fill="#D97F54" font-family="ui-monospace, Menlo, monospace" font-size="12">02 FIRMWARE</text>
+  <text x="228" y="132" fill="#ECEAE4" font-family="ui-monospace, Menlo, monospace" font-size="12">GPIO25 60 ms</text>
+  <text x="228" y="152" fill="#9A9EA5" font-family="ui-monospace, Menlo, monospace" font-size="11">2 s WS frame</text>
+  <text x="228" y="170" fill="#9A9EA5" font-family="ui-monospace, Menlo, monospace" font-size="11">45% / 15% LEDs</text>
+
+  <line x1="358" y1="135" x2="392" y2="135" stroke="#D97F54" stroke-width="2" />
+  <polygon points="392,130 400,135 392,140" fill="#D97F54" />
+
+  <rect x="400" y="82" width="144" height="106" rx="4" fill="#1A1D21" stroke="#5E9B4A" />
+  <text x="414" y="108" fill="#5E9B4A" font-family="ui-monospace, Menlo, monospace" font-size="12">03 SERVER</text>
+  <text x="414" y="132" fill="#ECEAE4" font-family="ui-monospace, Menlo, monospace" font-size="12">Node http + ws</text>
+  <text x="414" y="152" fill="#9A9EA5" font-family="ui-monospace, Menlo, monospace" font-size="11">7d JSON + OLS</text>
+  <text x="414" y="170" fill="#9A9EA5" font-family="ui-monospace, Menlo, monospace" font-size="11">3h alert cooldown</text>
+
+  <line x1="544" y1="135" x2="578" y2="135" stroke="#5E9B4A" stroke-width="2" />
+  <polygon points="578,130 586,135 578,140" fill="#5E9B4A" />
+
+  <rect x="586" y="82" width="106" height="106" rx="4" fill="#1A1D21" stroke="#ECEAE4" stroke-opacity="0.45" />
+  <text x="598" y="108" fill="#ECEAE4" font-family="ui-monospace, Menlo, monospace" font-size="12">04 HUD</text>
+  <text x="598" y="132" fill="#5E9B4A" font-family="ui-monospace, Menlo, monospace" font-size="12">Three.js</text>
+  <text x="598" y="152" fill="#9A9EA5" font-family="ui-monospace, Menlo, monospace" font-size="11">SIMULATED</text>
+  <text x="598" y="170" fill="#9A9EA5" font-family="ui-monospace, Menlo, monospace" font-size="11">dry in X h</text>
+
+  <text x="28" y="230" fill="#9A9EA5" font-family="ui-monospace, Menlo, monospace" font-size="11">REF: living_plant_esp32.ino@5838175 · Phase 4 interactive 3D twin poster</text>
+</svg>

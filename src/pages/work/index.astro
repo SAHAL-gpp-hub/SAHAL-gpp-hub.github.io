@@ -1,29 +1,62 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectGlyph from '../../components/ProjectGlyph.astro';
 import { withBase } from '../../lib/paths';
-import { PLANNED_WORK_STUBS } from '../../data/routes';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 ---
 
-<BaseLayout title="Work — Sahal Mansiya (Not Yet Published)">
-  <p class="page-kicker">/work/ &middot; NOT YET PUBLISHED</p>
+<BaseLayout title="Work — Sahal Mansiya">
+  <p class="page-kicker">/work/ &middot; 8 SYSTEMS</p>
   <h1 class="page-title">Work Index</h1>
   <p class="prose">
-    Case study pages are scaffolded as non-indexed stubs while the content schema and evidence gate
-    are verified in Phase 2.
+    All eight projects ordered by Phase 0/1 evidence strength. Unverified runtime gates stay
+    explicitly labelled.
   </p>
 
-  <ul class="route-list">
+  <div class="stage-list">
     {
-      PLANNED_WORK_STUBS.map((stub) => (
-        <li>
-          <a class="route-card" href={withBase(`/work/${stub.slug}/`)}>
-            <strong style={`color: var(${stub.inkVar});`}>{stub.name}</strong>
-            <p class="prose" style="font-size: 14px; margin-top: 6px;">
-              {stub.summary}
-            </p>
-          </a>
-        </li>
+      projects.map(({ data }) => (
+        <article class="stage-card">
+          <div class="stage-header">
+            <div class="stage-id">
+              <ProjectGlyph glyph={data.glyph} inkVar={data.inkVar} />
+              <h2 class="stage-title" style={`color: var(${data.inkVar});`}>
+                {data.title}
+              </h2>
+            </div>
+            <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+              <span class="chip">{data.statusChip.label}</span>
+              {data.demo.kind === 'simulated' && <span class="chip">SIMULATED</span>}
+              <span class="chip">{data.stages.join(' · ')}</span>
+            </div>
+          </div>
+          <p class="prose">{data.tagline}</p>
+          <ul class="facts-list">
+            {data.claims.map((c) => (
+              <li>
+                <code>{c.id}</code>: {c.text}
+              </li>
+            ))}
+          </ul>
+          <p class="limit-note">
+            <strong>Limit:</strong> {data.limitations[0]}
+          </p>
+          <div class="actions-row">
+            {data.links.map((link) => (
+              <a
+                class="btn btn-outline"
+                href={link.kind === 'internal' ? withBase(link.url) : link.url}
+                rel={link.kind === 'internal' ? undefined : 'noopener noreferrer'}
+              >
+                {link.label}
+              </a>
+            ))}
+            {data.repoWithheldNote && <span class="chip">{data.repoWithheldNote}</span>}
+          </div>
+        </article>
       ))
     }
-  </ul>
+  </div>
 </BaseLayout>

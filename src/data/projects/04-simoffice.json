@@ -1,0 +1,55 @@
+{
+  "slug": "simoffice",
+  "order": 4,
+  "title": "SimOffice",
+  "metaTitle": "SimOffice (cyber training simulation)",
+  "tagline": "Specification-first multi-user cyber drill workspace with Babylon.js 7, Colyseus, NestJS, and dockerode.",
+  "tier": "standard",
+  "stages": ["server", "screen"],
+  "inkVar": "--ink-sim",
+  "glyph": "axonometric-grid",
+  "pattern": "dashed-construction",
+  "published": true,
+  "verifiedCommit": "de47966b",
+  "repoWithheldNote": "Public source link withheld and repo unpinned pending configuration hardening and runtime verification (SO-002).",
+  "statusChip": {
+    "label": "SPEC-FIRST",
+    "confirmedBy": "Sahal Mansiya",
+    "confirmedOn": "2026-12-10"
+  },
+  "demo": {
+    "kind": "none",
+    "note": "Specification-first architecture; runtime drills unverified"
+  },
+  "lastReviewed": "2026-12-11",
+  "linksVerifiedAt": "2026-12-11T08:00:00Z",
+  "contactVerifiedAt": "2026-12-11T08:00:00Z",
+  "claims": [
+    {
+      "id": "SO-001",
+      "text": "Client uses @babylonjs/core ^7.54.3 + colyseus.js ^0.15.28 + React/Zustand paired with NestJS (TeamRoom, GVisorProvider, Kysely/PostgreSQL, Redis), dockerode orchestrator, and 14 architecture docs.",
+      "evidence": "V",
+      "status": "published",
+      "sourceRef": "SimOffice/client/package.json@de47966b",
+      "verifiedOn": "2026-12-10"
+    },
+    {
+      "id": "SO-002",
+      "text": "Runtime verification, server-authoritative movement, 0 CI workflows, 'dev-secret' configuration hardening, and end-to-end drill footage remain unverified.",
+      "evidence": "U",
+      "status": "documented",
+      "sourceRef": "SimOffice/server/src/rooms/TeamRoom.ts@de47966b"
+    }
+  ],
+  "limitations": [
+    "Committed server/test_output.txt records 3 failed suites (8 failed tests on DI tokens) across 11 suites; 0 CI workflows exist.",
+    "Strictly SPEC-FIRST and unpinned until configuration hardening and live runtime checks pass."
+  ],
+  "stack": ["Babylon.js 7", "Colyseus", "NestJS", "PostgreSQL", "dockerode"],
+  "images": [],
+  "models3d": [],
+  "timeSensitiveMetrics": [],
+  "links": [
+    { "label": "Case Study", "url": "/work/simoffice/", "kind": "internal" }
+  ]
+}

@@ -1,72 +1,275 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import SignalMap from '../components/SignalMap.astro';
+import ProjectGlyph from '../components/ProjectGlyph.astro';
 import { withBase } from '../lib/paths';
-import { PLANNED_WORK_STUBS } from '../data/routes';
+import { VERIFIED_DECISIONS } from '../data/decisions';
+
+const allProjects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const flagships = allProjects.filter((p) => p.data.tier === 'flagship');
+const moreWork = allProjects.filter((p) => p.data.tier === 'standard');
+const alsoBuilt = allProjects.filter((p) => p.data.tier === 'compact');
+
+const stageLabels: ReadonlyArray<{ key: 'sensor' | 'firmware' | 'server' | 'screen'; title: string; detail: string }> = [
+  { key: 'sensor', title: '01 Sensor', detail: 'Analog soil & tank level reads, pin-pulsed excitation, hardware specifications.' },
+  { key: 'firmware', title: '02 Firmware', detail: 'ESP32 Arduino loops, 60 ms pulsed ADC1 sampling, local threshold LEDs.' },
+  { key: 'server', title: '03 Server', detail: 'FastAPI, NestJS, Node WebSocket, PostgreSQL 15, PyMuPDF, and OLS prediction.' },
+  { key: 'screen', title: '04 Screen', detail: 'React 19, Babylon.js 7, Three.js, Java Android Room, and Minecraft Fabric Mixins.' },
+];
+
+const domainSummary = stageLabels
+  .map((stage) => {
+    const matched = allProjects.filter(
+      (p) =>
+        p.data.stages.includes(stage.key) &&
+        p.data.claims.some((c) => c.evidence === 'V'),
+    );
+    return { ...stage, projects: matched };
+  })
+  .filter((d) => d.projects.length > 0);
 ---
 
-<BaseLayout title="Sahal Mansiya — Engineering Portfolio (Shell)">
-  <p class="page-kicker">PHASE 2 SHELL &middot; NOT YET PUBLISHED</p>
-  <h1 class="page-title">Sensor, firmware, server, screen.</h1>
-  <p class="prose">
-    Information Technology diploma student at Government Polytechnic, Palanpur. This Astro
-    foundation shell hosts verified tokens, base-agnostic routing, and build-time evidence gates
-    before project content is published.
-  </p>
-
-  <section class="card" aria-labelledby="shell-routes-heading">
-    <h2 id="shell-routes-heading" style="font-size: 28px;">Planned Routes</h2>
-    <p class="prose" style="margin-top: 6px;">
-      Every planned route is live as a non-indexed stub with zero placeholder links.
+<BaseLayout title="Sahal Mansiya — Engineering Portfolio">
+  <section aria-labelledby="hero-heading">
+    <p class="page-kicker">SAHAL MANSIYA // ENGINEERING PORTFOLIO</p>
+    <h1 id="hero-heading" class="page-title">
+      Sensor, firmware, server, screen. <em>I build what happens between them.</em>
+    </h1>
+    <p class="prose" style="color: var(--text); font-weight: 500;">
+      Information Technology diploma student at Government Polytechnic, Palanpur.
     </p>
-    <ul class="route-list">
-      <li>
-        <a class="route-card" href={withBase('/work/')}>
-          <strong>Work Index</strong>
-          <div class="page-kicker" style="margin: 4px 0 0;">/work/ &middot; 8 planned studies</div>
-        </a>
-      </li>
-      <li>
-        <a class="route-card" href={withBase('/decisions/')}>
-          <strong>Engineering Decisions</strong>
-          <div class="page-kicker" style="margin: 4px 0 0;">/decisions/ &middot; Not yet published</div>
-        </a>
-      </li>
-      <li>
-        <a class="route-card" href={withBase('/about/')}>
-          <strong>About</strong>
-          <div class="page-kicker" style="margin: 4px 0 0;">/about/ &middot; Not yet published</div>
-        </a>
-      </li>
-      <li>
-        <a class="route-card" href={withBase('/contact/')}>
-          <strong>Contact</strong>
-          <div class="page-kicker" style="margin: 4px 0 0;">/contact/ &middot; Not yet published</div>
-        </a>
-      </li>
-      <li>
-        <a class="route-card" href={withBase('/colophon/')}>
-          <strong>Colophon &amp; Tokens</strong>
-          <div class="page-kicker" style="margin: 4px 0 0;">/colophon/ &middot; Token showcase</div>
-        </a>
-      </li>
-    </ul>
+    <p class="prose" style="margin-top: 6px;">
+      Embedded telemetry, FastAPI &amp; NestJS backends, document pipelines, and interactive
+      3D/modding systems.
+    </p>
+    <div class="actions-row">
+      <a class="btn btn-outline" href={withBase('/work/')}>Explore All Work (8)</a>
+      <a class="btn btn-outline" href={withBase('/decisions/')}>Engineering Decisions</a>
+    </div>
+    <SignalMap />
   </section>
 
-  <section class="card" aria-labelledby="stub-projects-heading">
-    <h2 id="stub-projects-heading" style="font-size: 28px;">Case Study Stubs (8)</h2>
-    <ul class="route-list">
+  <section class="section-band" aria-labelledby="selected-work-heading">
+    <p class="page-kicker">SELECTED WORK</p>
+    <h2 id="selected-work-heading" class="section-title">Flagship Systems</h2>
+    <p class="prose">
+      Verified repository commits, status chips confirmed from Phase 0 evidence, and explicit
+      runtime limits.
+    </p>
+
+    <div class="stage-list">
       {
-        PLANNED_WORK_STUBS.map((stub) => (
-          <li>
-            <a class="route-card" href={withBase(`/work/${stub.slug}/`)}>
-              <strong style={`color: var(${stub.inkVar});`}>{stub.name}</strong>
-              <div class="page-kicker" style="margin: 4px 0 0;">
-                Not yet published
+        flagships.map(({ data }) => {
+          const poster = data.images[0];
+          return (
+            <article class="stage-card stage-card--split">
+              <div>
+                <div class="stage-header">
+                  <div class="stage-id">
+                    <ProjectGlyph glyph={data.glyph} inkVar={data.inkVar} />
+                    <h3 class="stage-title" style={`color: var(${data.inkVar});`}>
+                      {data.title}
+                    </h3>
+                  </div>
+                  <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                    <span class="chip">{data.statusChip.label}</span>
+                    {data.demo.kind === 'simulated' && <span class="chip">SIMULATED</span>}
+                  </div>
+                </div>
+                <p class="prose" style="margin-top: 10px;">
+                  {data.tagline}
+                </p>
+                <ul class="facts-list">
+                  {data.claims.slice(0, 3).map((c) => (
+                    <li>{c.text}</li>
+                  ))}
+                </ul>
+                <p class="limit-note">
+                  <strong>Limit:</strong> {data.limitations[0]}
+                </p>
+                <div class="actions-row">
+                  {data.links.map((link) => (
+                    <a
+                      class="btn btn-outline"
+                      href={link.kind === 'internal' ? withBase(link.url) : link.url}
+                      rel={link.kind === 'internal' ? undefined : 'noopener noreferrer'}
+                    >
+                      {link.label}
+                    </a>
+                  ))}
+                  {data.repoWithheldNote && <span class="chip">{data.repoWithheldNote}</span>}
+                </div>
               </div>
-            </a>
-          </li>
+
+              {poster && (
+                <figure class="poster-box">
+                  <img
+                    src={withBase(poster.src)}
+                    alt={poster.alt}
+                    width="720"
+                    height="260"
+                    loading="lazy"
+                  />
+                  <figcaption class="fig-key">
+                    {data.demo.note ?? `Commit ${data.verifiedCommit ?? 'verified'}`}
+                  </figcaption>
+                </figure>
+              )}
+            </article>
+          );
+        })
+      }
+    </div>
+  </section>
+
+  <section class="section-band" aria-labelledby="more-work-heading">
+    <p class="page-kicker">MORE WORK</p>
+    <h2 id="more-work-heading" class="section-title">Additional Systems &amp; Specs</h2>
+    <div class="row-grid">
+      {
+        moreWork.map(({ data }) => (
+          <article class="stage-card">
+            <div class="stage-header">
+              <div class="stage-id">
+                <ProjectGlyph glyph={data.glyph} inkVar={data.inkVar} />
+                <h3 style={`font-size: 24px; color: var(${data.inkVar});`}>{data.title}</h3>
+              </div>
+              <span class="chip">{data.statusChip.label}</span>
+            </div>
+            <p class="prose" style="font-size: 14px;">
+              {data.tagline}
+            </p>
+            <ul class="facts-list">
+              {data.claims.slice(0, 2).map((c) => (
+                <li>{c.text}</li>
+              ))}
+            </ul>
+            <p class="limit-note">
+              <strong>Limit:</strong> {data.limitations[0]}
+            </p>
+            <div class="actions-row">
+              {data.links.map((link) => (
+                <a
+                  class="btn btn-outline"
+                  href={link.kind === 'internal' ? withBase(link.url) : link.url}
+                  rel={link.kind === 'internal' ? undefined : 'noopener noreferrer'}
+                >
+                  {link.label}
+                </a>
+              ))}
+              {data.repoWithheldNote && <span class="chip">{data.repoWithheldNote}</span>}
+            </div>
+          </article>
         ))
       }
-    </ul>
+    </div>
+
+    <h3 style="font-size: 24px; margin-top: 28px;">Also Built</h3>
+    <div class="compact-grid">
+      {
+        alsoBuilt.map(({ data }) => (
+          <article class="stage-card">
+            <div class="stage-header">
+              <div class="stage-id">
+                <ProjectGlyph glyph={data.glyph} inkVar={data.inkVar} />
+                <strong style={`color: var(${data.inkVar});`}>{data.title}</strong>
+              </div>
+              <span class="chip">{data.statusChip.label}</span>
+            </div>
+            <p class="prose" style="font-size: 14px;">
+              {data.tagline}
+            </p>
+            <div class="actions-row">
+              {data.links.map((link) => (
+                <a
+                  class="btn btn-outline"
+                  href={link.kind === 'internal' ? withBase(link.url) : link.url}
+                  rel={link.kind === 'internal' ? undefined : 'noopener noreferrer'}
+                >
+                  {link.label}
+                </a>
+              ))}
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section-band" aria-labelledby="domains-heading">
+    <p class="page-kicker">DOMAINS</p>
+    <h2 id="domains-heading" class="section-title">Engineering Across Domains</h2>
+    <p class="prose">
+      Derived directly from projects with verified ledger evidence across the Signal Thread.
+    </p>
+    <div class="row-grid">
+      {
+        domainSummary.map((domain) => (
+          <article class="stage-card">
+            <h3 style="font-size: 22px;">{domain.title}</h3>
+            <p class="prose" style="font-size: 14px;">
+              {domain.detail}
+            </p>
+            <p style="font-family: var(--font-mono); font-size: 12px; color: var(--muted);">
+              Projects: {domain.projects.map((p) => p.data.title).join(' · ')}
+            </p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section-band" aria-labelledby="decisions-heading">
+    <p class="page-kicker">DECISIONS</p>
+    <h2 id="decisions-heading" class="section-title">Selected Engineering Decisions</h2>
+    <p class="prose">
+      Trade-offs backed by repository code, explicit alternatives rejected, and documented limits.
+    </p>
+    <div class="decision-grid">
+      {
+        VERIFIED_DECISIONS.slice(0, 4).map((d) => (
+          <article class="stage-card">
+            <h3 style={`font-size: 20px; color: var(${d.inkVar});`}>{d.title}</h3>
+            <p class="prose" style="font-size: 14px;">
+              <strong>Choice:</strong> {d.choice}
+            </p>
+            <p class="limit-note">
+              <strong>Limit:</strong> {d.limit}
+            </p>
+            <div class="actions-row">
+              {d.codeUrl ? (
+                <a class="btn btn-outline" href={d.codeUrl} rel="noopener noreferrer">
+                  <code>{d.codeLabel}</code>
+                </a>
+              ) : (
+                <span class="chip">{d.codeLabel}</span>
+              )}
+            </div>
+          </article>
+        ))
+      }
+    </div>
+    <p style="margin-top: 16px;">
+      <a class="btn btn-outline" href={withBase('/decisions/')}>
+        Read All 5 Decisions &amp; Trade-Offs
+      </a>
+    </p>
+  </section>
+
+  <section class="section-band" aria-labelledby="about-heading">
+    <p class="page-kicker">ABOUT &amp; CONTACT</p>
+    <h2 id="about-heading" class="section-title">About</h2>
+    <p class="prose">
+      I am an Information Technology diploma student at Government Polytechnic, Palanpur. I build
+      small, inspectable systems across microcontrollers, FastAPI and TypeScript backends,
+      document-processing workflows, and interactive 3D or game-engine clients. I focus on explicit
+      failure boundaries: why a soil probe pulses instead of staying powered, why pricing lives
+      solely on the server, and why client movement waits for server clearance checks.
+    </p>
+    <div class="actions-row">
+      <a class="btn btn-outline" href={withBase('/about/')}>About Page</a>
+      <a class="btn btn-outline" href={withBase('/contact/')}>Contact Status</a>
+    </div>
   </section>
 </BaseLayout>

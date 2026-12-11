@@ -1,0 +1,51 @@
+{
+  "slug": "expense-tracker",
+  "order": 8,
+  "title": "Expense Tracker",
+  "tagline": "Native Java Android ledger using Room 2.6.1 persistence, MPAndroidChart v3.1.0, and XML layouts.",
+  "tier": "compact",
+  "stages": ["screen"],
+  "inkVar": "--ink-expense",
+  "glyph": "ledger-card",
+  "pattern": "hairline-dot",
+  "published": true,
+  "verifiedCommit": "b4d1e50",
+  "statusChip": {
+    "label": "PROTOTYPE",
+    "confirmedBy": "Sahal Mansiya",
+    "confirmedOn": "2026-12-10"
+  },
+  "demo": {
+    "kind": "none"
+  },
+  "lastReviewed": "2026-12-11",
+  "linksVerifiedAt": "2026-12-11T08:00:00Z",
+  "contactVerifiedAt": "2026-12-11T08:00:00Z",
+  "claims": [
+    {
+      "id": "ET-001",
+      "text": "Native Android app written in Java (8 app classes, 0 Kotlin files, AGP 8.13.2, compileSdk 36, minSdk 23) with Room 2.6.1, MPAndroidChart v3.1.0, MainActivity, SummaryActivity, and AddTransactionDialog.",
+      "evidence": "V",
+      "status": "published",
+      "sourceRef": "expense-tracker/app/build.gradle.kts@b4d1e50",
+      "verifiedOn": "2026-12-10"
+    },
+    {
+      "id": "ET-002",
+      "text": "Clean-machine Gradle build and device screenshots are planned for Phase 4/8.",
+      "evidence": "U",
+      "status": "planned"
+    }
+  ],
+  "limitations": [
+    "Contains only 2 unmodified template tests with ExampleInstrumentedTest applicationId mismatch, 0 CI workflows, and com.example namespace."
+  ],
+  "stack": ["Java", "Android SDK", "Room 2.6.1", "MPAndroidChart"],
+  "images": [],
+  "models3d": [],
+  "timeSensitiveMetrics": [],
+  "links": [
+    { "label": "Case Study", "url": "/work/expense-tracker/", "kind": "internal" },
+    { "label": "Source", "url": "https://github.com/SAHAL-gpp-hub/expense-tracker", "kind": "repo" }
+  ]
+}

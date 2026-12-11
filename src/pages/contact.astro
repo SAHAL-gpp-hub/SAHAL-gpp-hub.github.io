@@ -3,14 +3,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { withBase } from '../lib/paths';
 ---
 
-<BaseLayout title="Contact — Not Yet Published">
-  <p class="page-kicker">/contact/ &middot; NOT YET PUBLISHED</p>
+<BaseLayout title="Contact — Sahal Mansiya">
+  <p class="page-kicker">/contact/ &middot; WITHHELD PRE-LAUNCH</p>
   <h1 class="page-title">Contact</h1>
   <p class="prose">
-    Not yet published. Direct contact channels are intentionally withheld in this local Phase 2
-    foundation shell and will be added prior to public release.
+    Direct email, LinkedIn, and portrait assets are intentionally withheld in this local Phase 3
+    build per owner boundary rules and will be enabled only after pre-launch sign-off.
   </p>
-  <p style="margin-top: 20px;">
+  <div class="actions-row">
     <a class="btn btn-outline" href={withBase('/')}>Return to Home</a>
-  </p>
+    <a class="btn btn-outline" href={withBase('/work/')}>Work Index</a>
+  </div>
 </BaseLayout>

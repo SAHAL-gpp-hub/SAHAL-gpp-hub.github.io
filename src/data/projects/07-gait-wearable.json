@@ -1,0 +1,51 @@
+{
+  "slug": "gait-wearable",
+  "order": 7,
+  "title": "Gait Wearable",
+  "tagline": "77.7 KB hardware and DSP architecture specification; firmware and analysis modules remain scaffolded.",
+  "tier": "compact",
+  "stages": ["sensor", "firmware"],
+  "inkVar": "--ink-gait",
+  "glyph": "oscilloscope-wave",
+  "pattern": "wave-dash",
+  "published": true,
+  "verifiedCommit": "29cc1d1",
+  "statusChip": {
+    "label": "IN DEVELOPMENT",
+    "confirmedBy": "Sahal Mansiya",
+    "confirmedOn": "2026-12-10"
+  },
+  "demo": {
+    "kind": "none"
+  },
+  "lastReviewed": "2026-12-11",
+  "linksVerifiedAt": "2026-12-11T08:00:00Z",
+  "contactVerifiedAt": "2026-12-11T08:00:00Z",
+  "claims": [
+    {
+      "id": "GW-001",
+      "text": "GitHub HEAD (29cc1d1) hosts the 77.7 KB prd.md specification and Python requirements while 38 of 41 firmware, analysis, test, and README files are 0-byte scaffolds.",
+      "evidence": "V",
+      "status": "published",
+      "sourceRef": "gait-wearable/prd.md@29cc1d1",
+      "verifiedOn": "2026-12-10"
+    },
+    {
+      "id": "GW-002",
+      "text": "Firmware implementation, BLE/serial transport, DSP waveform analysis, and unit tests are planned for future repository push.",
+      "evidence": "U",
+      "status": "planned"
+    }
+  ],
+  "limitations": [
+    "ci.yml run 29420286749 fails on empty module scaffolds; no runtime firmware or waveform data is published."
+  ],
+  "stack": ["Specification", "Python requirements"],
+  "images": [],
+  "models3d": [],
+  "timeSensitiveMetrics": [],
+  "links": [
+    { "label": "Case Study", "url": "/work/gait-wearable/", "kind": "internal" },
+    { "label": "Spec Repo", "url": "https://github.com/SAHAL-gpp-hub/gait-wearable", "kind": "repo" }
+  ]
+}

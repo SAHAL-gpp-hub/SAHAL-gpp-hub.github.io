@@ -1,0 +1,69 @@
+{
+  "slug": "iqra-sms",
+  "order": 3,
+  "title": "Iqra SMS",
+  "tagline": "Multi-role school management platform on FastAPI, SQLAlchemy, PostgreSQL 15, and React 19.",
+  "tier": "flagship",
+  "stages": ["server", "screen"],
+  "inkVar": "--ink-iqra",
+  "glyph": "ledger-rule",
+  "pattern": "double-rule",
+  "published": true,
+  "verifiedCommit": "2ae116f",
+  "repoWithheldNote": "Public source link withheld pending Critical S2 security remediation and CI repair.",
+  "statusChip": {
+    "label": "PROTOTYPE",
+    "confirmedBy": "Sahal Mansiya",
+    "confirmedOn": "2026-12-10"
+  },
+  "demo": {
+    "kind": "none",
+    "note": "Public Vercel demo is currently behind SSO; synthetic test data only"
+  },
+  "lastReviewed": "2026-12-11",
+  "linksVerifiedAt": "2026-12-11T08:00:00Z",
+  "contactVerifiedAt": "2026-12-11T08:00:00Z",
+  "claims": [
+    {
+      "id": "IQ-001",
+      "text": "FastAPI + SQLAlchemy + PostgreSQL 15 + React 19 platform covering RBAC, attendance, marks, fee workflows, PDF marksheets (pdf.py), year-end promotion, CSV import, and optional admin 2FA.",
+      "evidence": "V",
+      "status": "published",
+      "sourceRef": "sms/backend/app/main.py@2ae116f",
+      "verifiedOn": "2026-12-10"
+    },
+    {
+      "id": "IQ-002",
+      "text": "Contains 368 static pytest functions (177 backend + 191 sms_tests) and synthetic seed fixtures (19,800 attendance, 20,160 marks, 2,700 fee rows; confirmed non-real student data).",
+      "evidence": "V",
+      "status": "published",
+      "sourceRef": "reset_and_seed.sql@2ae116f",
+      "verifiedOn": "2026-12-10"
+    },
+    {
+      "id": "IQ-003",
+      "text": "Status stays PROTOTYPE (not promoted to pilot) while the public Vercel deployment remains SSO-gated and HEAD 2ae116f CI fails frontend lint and 2 backend RBAC constraint checks.",
+      "evidence": "V",
+      "status": "published",
+      "sourceRef": "gh run view 41859051415",
+      "verifiedOn": "2026-12-10"
+    }
+  ],
+  "limitations": [
+    "HEAD 2ae116f CI fails Lint frontend and 2 backend tests (users_role_check); frontend auth.js stores tokens in sessionStorage.",
+    "Public Vercel URL is SSO-protected and source links stay withheld until S2 remediation completes."
+  ],
+  "stack": ["FastAPI", "PostgreSQL 15", "SQLAlchemy", "React 19", "Pytest"],
+  "images": [
+    {
+      "src": "/posters/iqra-sms-poster.svg",
+      "alt": "Ruled ledger band schematic showing role-scoped RBAC, CSV import, PDF marksheets, and PostgreSQL 15 schema.",
+      "category": "poster"
+    }
+  ],
+  "models3d": [],
+  "timeSensitiveMetrics": [],
+  "links": [
+    { "label": "Case Study", "url": "/work/iqra-sms/", "kind": "internal" }
+  ]
+}

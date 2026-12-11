@@ -12,7 +12,7 @@ export interface Props {
 
 const {
   title,
-  description = 'Engineering portfolio shell — Information Technology diploma student at Government Polytechnic, Palanpur.',
+  description = 'Information Technology diploma student at Government Polytechnic, Palanpur. Embedded telemetry, FastAPI & NestJS backends, document pipelines, and interactive 3D/modding systems.',
   noindex = true,
   canonicalPath = Astro.url.pathname,
 } = Astro.props;
@@ -26,6 +26,14 @@ const navItems = [
 ];
 
 const canonicalUrl = new URL(canonicalPath, Astro.site).toString();
+const ogImageUrl = new URL(withBase('/og-default.svg'), Astro.site).toString();
+
+const personJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Sahal Mansiya',
+  url: new URL(withBase('/'), Astro.site).toString(),
+};
 ---
 
 <!doctype html>
@@ -38,6 +46,16 @@ const canonicalUrl = new URL(canonicalPath, Astro.site).toString();
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%2316171A'/%3E%3Ccircle cx='8' cy='8' r='3' fill='%23F7F5F0'/%3E%3C/svg%3E" />
     <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <script type="application/ld+json" set:html={JSON.stringify(personJsonLd)} />
     <script is:inline>
       (() => {
         try {
@@ -97,7 +115,7 @@ const canonicalUrl = new URL(canonicalPath, Astro.site).toString();
         </p>
         <div class="footer-links">
           <a class="nav-link" href={withBase('/colophon/')}>Colophon</a>
-          <span class="chip">Last checked: Phase 2 shell</span>
+          <span class="chip">Last checked: 2026-12-11</span>
         </div>
       </div>
     </footer>

@@ -1,35 +1,113 @@
 ---
+import { getCollection, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectGlyph from '../../components/ProjectGlyph.astro';
 import { withBase } from '../../lib/paths';
-import { PLANNED_WORK_STUBS, type PlannedWorkStub } from '../../data/routes';
 
-export function getStaticPaths() {
-  return PLANNED_WORK_STUBS.map((stub) => ({
-    params: { slug: stub.slug },
-    props: { stub },
+export async function getStaticPaths() {
+  const entries = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+  return entries.map((entry, idx) => ({
+    params: { slug: entry.data.slug },
+    props: {
+      entry,
+      prev: idx > 0 ? entries[idx - 1] : undefined,
+      next: idx < entries.length - 1 ? entries[idx + 1] : undefined,
+    },
   }));
 }
 
 interface Props {
-  stub: PlannedWorkStub;
+  entry: CollectionEntry<'projects'>;
+  prev?: CollectionEntry<'projects'>;
+  next?: CollectionEntry<'projects'>;
 }
 
-const { stub } = Astro.props;
+const { entry, prev, next } = Astro.props;
+const { data } = entry;
+const poster = data.images[0];
+const pageTitle = `${data.metaTitle ?? data.title} — Sahal Mansiya`;
 ---
 
-<BaseLayout title={`${stub.name} — Not Yet Published`}>
-  <p class="page-kicker">/work/{stub.slug}/ &middot; NOT YET PUBLISHED</p>
-  <h1 class="page-title" style={`color: var(${stub.inkVar});`}>{stub.name}</h1>
-  <p class="prose">{stub.summary}</p>
+<BaseLayout title={pageTitle} description={data.tagline}>
+  <p class="page-kicker">
+    /work/{data.slug}/ &middot; {data.verifiedCommit ? `COMMIT ${data.verifiedCommit}` : 'LEDGER VIEW'}
+  </p>
+  <div class="stage-header">
+    <div class="stage-id">
+      <ProjectGlyph glyph={data.glyph} inkVar={data.inkVar} />
+      <h1 class="page-title" style={`color: var(${data.inkVar}); margin-bottom: 0;`}>
+        {data.title}
+      </h1>
+    </div>
+    <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+      <span class="chip">{data.statusChip.label}</span>
+      {data.demo.kind === 'simulated' && <span class="chip">SIMULATED</span>}
+    </div>
+  </div>
+  <p class="prose" style="margin-top: 12px;">{data.tagline}</p>
 
-  <section class="card" aria-labelledby="stub-status-heading">
-    <h2 id="stub-status-heading" style="font-size: 26px;">Publication Status</h2>
-    <p class="prose" style="margin-top: 8px;">
-      Not yet published. Case study evidence, architecture figures, and interactive modules will
-      appear here after Phase 3–6 verification gates pass.
-    </p>
-    <p style="margin-top: 16px;">
-      <a class="btn btn-outline" href={withBase('/work/')}>Back to Work Index</a>
-    </p>
+  {poster && (
+    <figure class="poster-box" style="margin-top: 20px;">
+      <img src={withBase(poster.src)} alt={poster.alt} width="720" height="260" />
+      <figcaption class="fig-key">
+        {data.demo.note ?? `Static poster for ${data.title} (Phases 4–6 interactive modules pending).`}
+      </figcaption>
+    </figure>
+  )}
+
+  <section class="card" aria-labelledby="claims-heading">
+    <h2 id="claims-heading" style="font-size: 28px;">Verified Evidence &amp; Scope</h2>
+    <ul class="facts-list">
+      {
+        data.claims.map((c) => (
+          <li>
+            <code>{c.id}</code> [{c.evidence}] &mdash; {c.text}
+            {c.sourceRef && (
+              <span style="font-family: var(--font-mono); font-size: 12px;">
+                {' '}
+                ({c.sourceRef})
+              </span>
+            )}
+          </li>
+        ))
+      }
+    </ul>
   </section>
+
+  <section class="card" aria-labelledby="limits-heading">
+    <h2 id="limits-heading" style="font-size: 28px;">Limitations &amp; Status</h2>
+    <ul class="facts-list">
+      {data.limitations.map((lim) => <li>{lim}</li>)}
+    </ul>
+    {data.repoWithheldNote && <p class="limit-note">{data.repoWithheldNote}</p>}
+    <div class="actions-row">
+      {
+        data.links
+          .filter((l) => l.kind !== 'internal')
+          .map((link) => (
+            <a class="btn btn-outline" href={link.url} rel="noopener noreferrer">
+              {link.label}
+            </a>
+          ))
+      }
+      <a class="btn btn-outline" href={withBase('/work/')}>All Work</a>
+    </div>
+  </section>
+
+  <nav class="actions-row" aria-label="Project switcher" style="justify-content: space-between;">
+    <div>
+      {prev && (
+        <a class="btn btn-outline" href={withBase(`/work/${prev.data.slug}/`)}>
+          &larr; {prev.data.title}
+        </a>
+      )}
+    </div>
+    <div>
+      {next && (
+        <a class="btn btn-outline" href={withBase(`/work/${next.data.slug}/`)}>
+          {next.data.title} &rarr;
+        </a>
+      )}
+    </div>
+  </nav>
 </BaseLayout>

@@ -1,16 +1,53 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { withBase } from '../lib/paths';
+import { VERIFIED_DECISIONS } from '../data/decisions';
 ---
 
-<BaseLayout title="Engineering Decisions — Not Yet Published">
-  <p class="page-kicker">/decisions/ &middot; NOT YET PUBLISHED</p>
+<BaseLayout title="Engineering Decisions — Sahal Mansiya">
+  <p class="page-kicker">/decisions/ &middot; 5 VERIFIED TRADE-OFFS</p>
   <h1 class="page-title">Engineering Decisions</h1>
   <p class="prose">
-    Not yet published. Source-backed architectural decisions and trade-off entries will populate
-    from verified content collections in Phase 3.
+    Architectural choices drawn from verified repository code, listing the problem, the alternative
+    rejected, and known limits.
   </p>
-  <p style="margin-top: 20px;">
-    <a class="btn btn-outline" href={withBase('/')}>Return to Home</a>
-  </p>
+
+  <div class="stage-list">
+    {
+      VERIFIED_DECISIONS.map((d) => (
+        <article class="stage-card">
+          <div class="stage-header">
+            <h2 style={`font-size: 26px; color: var(${d.inkVar});`}>{d.title}</h2>
+            <span class="chip">
+              {d.projectName} &middot; {d.ledgerId}
+            </span>
+          </div>
+          <p class="prose" style="color: var(--text);">
+            <strong>Problem:</strong> {d.problem}
+          </p>
+          <p class="prose">
+            <strong>Choice:</strong> {d.choice}
+          </p>
+          <p class="prose">
+            <strong>Alternative rejected:</strong> {d.alternativeRejected}
+          </p>
+          <p class="limit-note">
+            <strong>Known limit:</strong> {d.limit}
+          </p>
+          <div class="actions-row">
+            <a class="btn btn-outline" href={withBase(`/work/${d.projectSlug}/`)}>
+              {d.projectName} Case Study
+            </a>
+            {d.codeUrl ? (
+              <a class="btn btn-outline" href={d.codeUrl} rel="noopener noreferrer">
+                <code>{d.codeLabel}</code>
+              </a>
+            ) : (
+              <span class="chip">{d.withheldReason ?? d.codeLabel}</span>
+            )}
+          </div>
+        </article>
+      ))
+    }
+  </div>
 </BaseLayout>

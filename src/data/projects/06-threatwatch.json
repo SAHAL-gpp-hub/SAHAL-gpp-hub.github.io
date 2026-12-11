@@ -1,0 +1,46 @@
+{
+  "slug": "threatwatch",
+  "order": 6,
+  "title": "ThreatWatch",
+  "tagline": "Prototype on synthetic 600-row employee logs using CPU scikit-learn IsolationForest and MinMaxScaler.",
+  "tier": "standard",
+  "stages": ["server", "screen"],
+  "inkVar": "--ink-threat",
+  "glyph": "anomaly-peak",
+  "pattern": "dotted-threshold",
+  "published": true,
+  "verifiedCommit": "a990ce4",
+  "repoWithheldNote": "Source and live UI URL withheld pending accuracy and client-key remediation (TW-002 / S-TW1).",
+  "statusChip": {
+    "label": "PROTOTYPE",
+    "confirmedBy": "Sahal Mansiya",
+    "confirmedOn": "2026-12-10"
+  },
+  "demo": {
+    "kind": "none"
+  },
+  "lastReviewed": "2026-12-11",
+  "linksVerifiedAt": "2026-12-11T08:00:00Z",
+  "contactVerifiedAt": "2026-12-11T08:00:00Z",
+  "claims": [
+    {
+      "id": "TW-001",
+      "text": "Generates 600 synthetic rows (20 employees x 30 days) and scores 6 features using CPU scikit-learn IsolationForest (n_estimators=100, contamination=0.05) + MinMaxScaler (0 tests, 0 CI).",
+      "evidence": "V",
+      "status": "published",
+      "sourceRef": "train_model_v2.py@a990ce4",
+      "verifiedOn": "2026-12-10"
+    }
+  ],
+  "limitations": [
+    "No labelled ground-truth evaluation or precision/recall/F1 metrics exist in train_model_v2.py.",
+    "Existing live Vercel prototype displays hard-coded accuracy strings and client-side key references; unlinked pending remediation."
+  ],
+  "stack": ["Python", "scikit-learn", "IsolationForest", "MinMaxScaler"],
+  "images": [],
+  "models3d": [],
+  "timeSensitiveMetrics": [],
+  "links": [
+    { "label": "Case Study", "url": "/work/threatwatch/", "kind": "internal" }
+  ]
+}
