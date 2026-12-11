@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { withBase } from '../lib/paths';
 ---
 
-<BaseLayout title="404 — Page Not Found">
+<BaseLayout title="404 — Page Not Found" noindex={true}>
   <p class="page-kicker">404 &middot; NOT FOUND</p>
   <h1 class="page-title">Page not found</h1>
   <p class="prose">

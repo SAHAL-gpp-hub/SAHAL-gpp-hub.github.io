@@ -10,7 +10,9 @@ const base =
       ? rawBase.replace(/\/+$/, '')
       : `/${rawBase.replace(/\/+$/, '')}`;
 
-const includeStubsInSitemap = process.env.INCLUDE_STUBS_IN_SITEMAP === 'true';
+const includeInSitemap =
+  process.env.PUBLIC_INDEXABLE === 'true' ||
+  process.env.INCLUDE_STUBS_IN_SITEMAP === 'true';
 
 export default defineConfig({
   site,
@@ -21,8 +23,9 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
-      // Stub pages are noindex and excluded from sitemap until published.
-      filter: (page) => includeStubsInSitemap || page.endsWith('/_never_'),
+      // Excluded from sitemap until PUBLIC_INDEXABLE=true at launch (404 always excluded).
+      filter: (page) =>
+        includeInSitemap && !page.endsWith('/404/') && !page.endsWith('/404'),
     }),
   ],
 });

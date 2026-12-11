@@ -13,7 +13,7 @@ export interface Props {
 const {
   title,
   description = 'Information Technology diploma student at Government Polytechnic, Palanpur. Embedded telemetry, FastAPI & NestJS backends, document pipelines, and interactive 3D/modding systems.',
-  noindex = true,
+  noindex = process.env.PUBLIC_INDEXABLE !== 'true',
   canonicalPath = Astro.url.pathname,
 } = Astro.props;
 

@@ -18,10 +18,18 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
+      SITE_URL: ${{ vars.SITE_URL || 'https://sahal-gpp-hub.github.io' }}
       SITE_BASE: ${{ vars.SITE_BASE || '' }}
+      PUBLIC_INDEXABLE: ${{ vars.PUBLIC_INDEXABLE || 'false' }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Enforce release evidence gate when public
+        if: ${{ vars.PUBLIC_INDEXABLE == 'true' }}
+        run: |
+          npm ci
+          ENFORCE_RELEASE_GATE=true npm run check:evidence
 
       - name: Install, build, and upload Astro site
         uses: withastro/action@a8b97df764791eb61fbf3338ef713b0e61ae05c5 # v6
