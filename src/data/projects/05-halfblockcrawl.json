@@ -3,6 +3,12 @@
   "order": 5,
   "title": "HalfBlockCrawl",
   "tagline": "Minecraft 1.21.1 Fabric mod applying a 0.6 x 0.5 crawl hitbox with server overhead clearance validation.",
+  "overview": "HalfBlockCrawl lets Minecraft 1.21.1 players crawl through half-block openings using a Fabric Mixin on EntityPose.SWIMMING. Unlike vanilla 0.6 x 0.6 swimming dimensions, the mod applies a 0.6 x 0.5 hitbox with 0.4 eye height and a 0.6x speed clamp. Uncrawling is gated on server-side canChangeIntoPose(STANDING) clearance checks.",
+  "challenges": [
+    "Reducing the EntityPose.SWIMMING hitbox from 0.6 x 0.6 to 0.6 x 0.5 via Mixin without breaking eye height (0.4).",
+    "Debouncing client toggle packets (100 ms) while keeping standing exit authoritative on the server.",
+    "Maintaining clean JDK 25 Gradle CI builds while keeping decompiled reference licensing separate from mod licensing."
+  ],
   "tier": "standard",
   "stages": ["screen"],
   "inkVar": "--ink-crawl",

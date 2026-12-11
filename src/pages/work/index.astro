@@ -11,14 +11,35 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
   <p class="page-kicker">/work/ &middot; 8 SYSTEMS</p>
   <h1 class="page-title">Work Index</h1>
   <p class="prose">
-    All eight systems ordered by verified repository evidence. Unverified runtime gates stay
-    explicitly labelled.
+    All eight systems ordered by verified repository evidence. Filter by Signal Thread stage or
+    inspect each project's bespoke case study.
+  </p>
+
+  <div class="actions-row" role="group" aria-label="Filter projects by Signal Thread stage">
+    <button type="button" class="btn btn-outline" data-stage-filter="all" aria-pressed="true">
+      All (8)
+    </button>
+    <button type="button" class="btn btn-outline" data-stage-filter="sensor" aria-pressed="false">
+      01 Sensor
+    </button>
+    <button type="button" class="btn btn-outline" data-stage-filter="firmware" aria-pressed="false">
+      02 Firmware
+    </button>
+    <button type="button" class="btn btn-outline" data-stage-filter="server" aria-pressed="false">
+      03 Server
+    </button>
+    <button type="button" class="btn btn-outline" data-stage-filter="screen" aria-pressed="false">
+      04 Screen
+    </button>
+  </div>
+  <p id="work-filter-count" class="fig-key" aria-live="polite">
+    Showing 8 of 8 projects.
   </p>
 
   <div class="stage-list">
     {
       projects.map(({ data }) => (
-        <article class="stage-card">
+        <article class="stage-card" data-project-stages={data.stages.join(',')}>
           <div class="stage-header">
             <div class="stage-id">
               <ProjectGlyph glyph={data.glyph} inkVar={data.inkVar} />
@@ -35,9 +56,7 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
           <p class="prose">{data.tagline}</p>
           <ul class="facts-list">
             {data.claims.map((c) => (
-              <li>
-                <code>{c.id}</code>: {c.text}
-              </li>
+              <li>{c.text}</li>
             ))}
           </ul>
           <p class="limit-note">
@@ -60,3 +79,24 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
     }
   </div>
 </BaseLayout>
+
+<script>
+  const filterBtns = document.querySelectorAll<HTMLButtonElement>('[data-stage-filter]');
+  const cards = document.querySelectorAll<HTMLElement>('[data-project-stages]');
+  const countEl = document.getElementById('work-filter-count');
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const stage = btn.dataset.stageFilter ?? 'all';
+      filterBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      let visible = 0;
+      cards.forEach((card) => {
+        const stages = (card.dataset.projectStages ?? '').split(',');
+        const match = stage === 'all' || stages.includes(stage);
+        card.hidden = !match;
+        if (match) visible += 1;
+      });
+      if (countEl) countEl.textContent = `Showing ${visible} of ${cards.length} projects.`;
+    });
+  });
+</script>

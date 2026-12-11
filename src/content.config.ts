@@ -46,6 +46,8 @@ const projects = defineCollection({
     title: z.string().min(1),
     metaTitle: z.string().min(1).optional(),
     tagline: z.string().min(1),
+    overview: z.string().min(1),
+    challenges: z.array(z.string().min(1)).default([]),
     tier: z.enum(['flagship', 'standard', 'compact']),
     stages: z.array(z.enum(['sensor', 'firmware', 'server', 'screen'])).min(1),
     inkVar: z.string().min(1),

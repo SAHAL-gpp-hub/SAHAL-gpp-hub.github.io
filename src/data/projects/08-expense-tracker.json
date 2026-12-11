@@ -3,6 +3,10 @@
   "order": 8,
   "title": "Expense Tracker",
   "tagline": "Native Java Android ledger using Room 2.6.1 persistence, MPAndroidChart v3.1.0, and XML layouts.",
+  "overview": "Expense Tracker is a compact native Java Android application built with Room 2.6.1 local persistence and MPAndroidChart v3.1.0 summaries. Implemented across 8 Java classes and XML layouts (MainActivity, SummaryActivity, AddTransactionDialog), it targets Android SDK 36 (minSdk 23). It remains a compact entry while automated tests and clean Gradle CI are pending.",
+  "challenges": [
+    "Verifying clean-machine Gradle builds and replacing template unit/instrumented tests with real Room persistence checks."
+  ],
   "tier": "compact",
   "stages": ["screen"],
   "inkVar": "--ink-expense",

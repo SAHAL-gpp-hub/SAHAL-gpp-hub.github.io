@@ -3,6 +3,12 @@
   "order": 1,
   "title": "Living Plant",
   "tagline": "ESP32 monitor-only soil, tank, and ambient telemetry with a simulated 3D twin.",
+  "overview": "Living Plant is an ESP32 telemetry rig paired with a Node.js WebSocket server and Three.js visualization. It is designed for monitor-only plant care without automatic watering actuators. Pulsed resistive sensing on GPIO 25 and Wi-Fi-safe ADC1 channels limit probe electrolysis while streaming readings every 2 s.",
+  "challenges": [
+    "Preventing continuous DC electrolysis on the resistive soil probe via 60 ms GPIO 25 bursts.",
+    "Avoiding ESP32 ADC2/Wi-Fi hardware contention by routing probes strictly to ADC1 (GPIO 34 / GPIO 35).",
+    "Bounding linear regression dry-time forecasts to >= 10 points spanning >= 10 min within 1 h."
+  ],
   "tier": "flagship",
   "stages": ["sensor", "firmware", "server", "screen"],
   "inkVar": "--ink-plant",

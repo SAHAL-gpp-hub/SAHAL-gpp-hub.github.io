@@ -3,6 +3,12 @@
   "order": 3,
   "title": "Iqra SMS",
   "tagline": "Multi-role school management platform on FastAPI, SQLAlchemy, PostgreSQL 15, and React 19.",
+  "overview": "Iqra SMS models four school-administration roles across attendance, marks, fees, and promotion workflows. Built with FastAPI, SQLAlchemy, PostgreSQL 15, and React 19, it generates PDF marksheets and validates bulk CSV student imports. All demonstration datasets are synthetic and public access stays gated until security remediation and CI fixes complete.",
+  "challenges": [
+    "Enforcing role-scoped permissions across four distinct user workflows backed by PostgreSQL 15 constraints.",
+    "Handling bulk CSV student import previews and year-end academic promotion state transitions.",
+    "Resolving CI users_role_check failures and migrating frontend sessionStorage auth handling before public release."
+  ],
   "tier": "flagship",
   "stages": ["server", "screen"],
   "inkVar": "--ink-iqra",

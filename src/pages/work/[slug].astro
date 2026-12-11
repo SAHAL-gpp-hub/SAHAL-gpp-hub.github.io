@@ -4,29 +4,48 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProjectGlyph from '../../components/ProjectGlyph.astro';
 import ThemedDiagram from '../../components/ThemedDiagram.astro';
 import LivingPlantTwin from '../../components/LivingPlantTwin.astro';
+import BindPointPipeline from '../../components/BindPointPipeline.astro';
+import IqraRoleSwitcher from '../../components/IqraRoleSwitcher.astro';
 import HalfBlockCrawlComparator from '../../components/HalfBlockCrawlComparator.astro';
 import SimOfficeDocsExplorer from '../../components/SimOfficeDocsExplorer.astro';
+import ThreatWatchChart from '../../components/ThreatWatchChart.astro';
 import { withBase } from '../../lib/paths';
 
 export async function getStaticPaths() {
   const entries = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
-  return entries.map((entry, idx) => ({
-    params: { slug: entry.data.slug },
-    props: {
-      entry,
-      prev: idx > 0 ? entries[idx - 1] : undefined,
-      next: idx < entries.length - 1 ? entries[idx + 1] : undefined,
-    },
-  }));
+  return entries.map((entry, idx) => {
+    const related = entries
+      .filter((other) => other.data.slug !== entry.data.slug)
+      .map((other) => ({
+        entry: other,
+        overlap: other.data.stages.filter((s) => entry.data.stages.includes(s)).length,
+      }))
+      .sort((a, b) => b.overlap - a.overlap || a.entry.data.order - b.entry.data.order)
+      .slice(0, 2)
+      .map((r) => r.entry);
+
+    return {
+      params: { slug: entry.data.slug },
+      props: {
+        entry,
+        allEntries: entries,
+        related,
+        prev: idx > 0 ? entries[idx - 1] : undefined,
+        next: idx < entries.length - 1 ? entries[idx + 1] : undefined,
+      },
+    };
+  });
 }
 
 interface Props {
   entry: CollectionEntry<'projects'>;
+  allEntries: CollectionEntry<'projects'>[];
+  related: CollectionEntry<'projects'>[];
   prev?: CollectionEntry<'projects'>;
   next?: CollectionEntry<'projects'>;
 }
 
-const { entry, prev, next } = Astro.props;
+const { entry, allEntries, related, prev, next } = Astro.props;
 const { data } = entry;
 const lightDiagram = data.images.find((i) => i.theme === 'light') ?? data.images[0];
 const darkDiagram = data.images.find((i) => i.theme === 'dark') ?? lightDiagram;
@@ -49,35 +68,59 @@ const pageTitle = `${data.metaTitle ?? data.title} — Sahal Mansiya`;
       {data.demo.kind === 'simulated' && <span class="chip">SIMULATED</span>}
     </div>
   </div>
-  <p class="prose" style="margin-top: 12px;">{data.tagline}</p>
+
+  <!-- Required Block 1: Overview -->
+  <section class="card" aria-labelledby="overview-heading">
+    <h2 id="overview-heading" style="font-size: 26px;">Overview</h2>
+    <p class="prose" style="color: var(--text); margin-top: 8px;">{data.overview}</p>
+    {
+      data.stack.length > 0 && (
+        <p style="font-family: var(--font-mono); font-size: 12px; color: var(--muted); margin-top: 12px;">
+          Stack: {data.stack.join(' · ')} &middot; Signal Stages: {data.stages.join(' -> ')}
+        </p>
+      )
+    }
+  </section>
+
+  <!-- Bespoke Lead Interactive / Visual Block -->
+  {data.slug === 'living-plant' && <LivingPlantTwin />}
+  {data.slug === 'bindpoint' && <BindPointPipeline />}
+  {data.slug === 'iqra-sms' && <IqraRoleSwitcher />}
+  {data.slug === 'halfblockcrawl' && <HalfBlockCrawlComparator />}
+  {data.slug === 'simoffice' && <SimOfficeDocsExplorer />}
+  {data.slug === 'threatwatch' && <ThreatWatchChart />}
 
   {
-    data.slug === 'living-plant' ? (
-      <LivingPlantTwin />
-    ) : (
-      lightDiagram &&
-      darkDiagram && (
-        <figure class="poster-box" style="margin-top: 20px;">
-          <ThemedDiagram
-            lightSrc={lightDiagram.src}
-            darkSrc={darkDiagram.src}
-            alt={lightDiagram.alt}
-            loading="eager"
-          />
-          <figcaption class="fig-key">
-            {data.demo.note ??
-              `Schematic diagram for ${data.title} (commit ${data.verifiedCommit ?? 'verified'}).`}
-          </figcaption>
-        </figure>
-      )
+    data.slug !== 'living-plant' && lightDiagram && darkDiagram && (
+      <figure class="poster-box" style="margin-top: 20px;">
+        <ThemedDiagram
+          lightSrc={lightDiagram.src}
+          darkSrc={darkDiagram.src}
+          alt={lightDiagram.alt}
+          loading="eager"
+        />
+        <figcaption class="fig-key">
+          {data.demo.note ??
+            `Schematic diagram for ${data.title} (commit ${data.verifiedCommit ?? 'verified'}).`}
+        </figcaption>
+      </figure>
     )
   }
 
-  {data.slug === 'halfblockcrawl' && <HalfBlockCrawlComparator />}
-  {data.slug === 'simoffice' && <SimOfficeDocsExplorer />}
+  {
+    data.challenges.length > 0 && (
+      <section class="card" aria-labelledby="challenges-heading">
+        <h2 id="challenges-heading" style="font-size: 26px;">Engineering Challenges</h2>
+        <ul class="facts-list">
+          {data.challenges.map((ch) => <li>{ch}</li>)}
+        </ul>
+      </section>
+    )
+  }
 
+  <!-- Required Block 2: Evidence Markers -->
   <section class="card" aria-labelledby="claims-heading">
-    <h2 id="claims-heading" style="font-size: 28px;">Verified Evidence &amp; Scope</h2>
+    <h2 id="claims-heading" style="font-size: 26px;">Verified Evidence &amp; Scope</h2>
     <ul class="facts-list">
       {
         data.claims.map((c) => {
@@ -103,8 +146,12 @@ const pageTitle = `${data.metaTitle ?? data.title} — Sahal Mansiya`;
     </ul>
   </section>
 
+  <!-- Required Blocks 3 & 4: Limitations & Status + Source Link -->
   <section class="card" aria-labelledby="limits-heading">
-    <h2 id="limits-heading" style="font-size: 28px;">Limitations &amp; Status</h2>
+    <div class="stage-header">
+      <h2 id="limits-heading" style="font-size: 26px;">Limitations &amp; Status</h2>
+      <span class="chip">Last verified: {data.lastReviewed}</span>
+    </div>
     <ul class="facts-list">
       {data.limitations.map((lim) => <li>{lim}</li>)}
     </ul>
@@ -123,6 +170,30 @@ const pageTitle = `${data.metaTitle ?? data.title} — Sahal Mansiya`;
     </div>
   </section>
 
+  <!-- Generated Related Work (from stage overlap) -->
+  {
+    related.length > 0 && (
+      <section class="card" aria-labelledby="related-heading">
+        <h2 id="related-heading" style="font-size: 24px;">Related Work (Shared Signal Stages)</h2>
+        <div class="compact-grid">
+          {related.map((rel) => (
+            <a
+              class="stage-card"
+              href={withBase(`/work/${rel.data.slug}/`)}
+              style="text-decoration: none;"
+            >
+              <strong style={`color: var(${rel.data.inkVar});`}>{rel.data.title}</strong>
+              <span class="prose" style="font-size: 14px;">
+                {rel.data.tagline}
+              </span>
+            </a>
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  <!-- Project Switcher -->
   <nav class="actions-row" aria-label="Project switcher" style="justify-content: space-between;">
     <div>
       {prev && (
@@ -130,6 +201,28 @@ const pageTitle = `${data.metaTitle ?? data.title} — Sahal Mansiya`;
           &larr; {prev.data.title}
         </a>
       )}
+    </div>
+    <div>
+      <label for="project-jump" class="skip-link" style="position: static; display: none;">
+        Jump to project
+      </label>
+      <select
+        id="project-jump"
+        aria-label="Jump to project case study"
+        class="btn btn-outline"
+        style="min-height: 44px;"
+      >
+        {
+          allEntries.map((item) => (
+            <option
+              value={withBase(`/work/${item.data.slug}/`)}
+              selected={item.data.slug === data.slug}
+            >
+              {item.data.order}. {item.data.title}
+            </option>
+          ))
+        }
+      </select>
     </div>
     <div>
       {next && (
@@ -140,3 +233,12 @@ const pageTitle = `${data.metaTitle ?? data.title} — Sahal Mansiya`;
     </div>
   </nav>
 </BaseLayout>
+
+<script>
+  const jumpSelect = document.getElementById('project-jump') as HTMLSelectElement | null;
+  jumpSelect?.addEventListener('change', () => {
+    if (jumpSelect.value) {
+      window.location.assign(jumpSelect.value);
+    }
+  });
+</script>

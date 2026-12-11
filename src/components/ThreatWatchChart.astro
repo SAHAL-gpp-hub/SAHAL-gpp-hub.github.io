@@ -1,0 +1,47 @@
+<section class="card" aria-labelledby="tw-chart-heading">
+  <div class="stage-header">
+    <h2 id="tw-chart-heading" style="font-size: 28px;">Synthetic Cohort &amp; Scoring Structure</h2>
+    <span class="chip">Synthetic Prototype (0 Labelled F1)</span>
+  </div>
+  <p class="prose" style="margin-top: 6px;">
+    Prototype on 600 synthetic rows (20 synthetic employees &times; 30 days, days 26&ndash;30
+    rogue) scored with CPU <code>IsolationForest(n_estimators=100, contamination=0.05)</code> and
+    <code>MinMaxScaler</code> across 6 features.
+  </p>
+
+  <div class="poster-box" style="margin-top: 14px;">
+    <svg
+      viewBox="0 0 720 190"
+      width="720"
+      height="190"
+      style="width: 100%; height: auto;"
+      role="img"
+      aria-label="Synthetic 30-day cohort schematic: Days 1 to 25 baseline and Days 26 to 30 synthetic rogue window feeding IsolationForest"
+    >
+      <rect x="0.5" y="0.5" width="719" height="189" rx="6" fill="var(--surface)" stroke="var(--rule)" />
+      <text x="24" y="34" fill="var(--text)" font-family="var(--font-mono)" font-size="12">
+        SYNTHETIC COHORT SCHEDULE (20 EMPLOYEES x 30 DAYS = 600 ROWS)
+      </text>
+      <rect x="24" y="56" width="520" height="58" rx="4" fill="var(--raised)" stroke="var(--border-interactive)" />
+      <text x="38" y="84" fill="var(--text)" font-family="var(--font-mono)" font-size="12">
+        DAYS 01–25: SYNTHETIC BASELINE WINDOW (500 ROWS)
+      </text>
+      <text x="38" y="102" fill="var(--muted)" font-family="var(--font-mono)" font-size="11">
+        6 features scaled via MinMaxScaler
+      </text>
+
+      <rect x="556" y="56" width="140" height="58" rx="4" fill="var(--raised)" stroke="var(--ink-threat)" stroke-width="2" />
+      <text x="568" y="84" fill="var(--ink-threat)" font-family="var(--font-mono)" font-size="12">
+        DAYS 26–30
+      </text>
+      <text x="568" y="102" fill="var(--muted)" font-family="var(--font-mono)" font-size="11">
+        Rogue (100 rows)
+      </text>
+
+      <line x1="24" y1="138" x2="696" y2="138" stroke="var(--ink-threat)" stroke-dasharray="3 3" />
+      <text x="24" y="162" fill="var(--muted)" font-family="var(--font-mono)" font-size="11">
+        Unverified F1 / Precision / Recall (0 ground-truth eval in train_model_v2.py@a990ce4; 0 tests, 0 CI)
+      </text>
+    </svg>
+  </div>
+</section>

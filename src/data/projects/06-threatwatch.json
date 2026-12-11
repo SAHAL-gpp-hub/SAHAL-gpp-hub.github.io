@@ -3,6 +3,11 @@
   "order": 6,
   "title": "ThreatWatch",
   "tagline": "Prototype on synthetic 600-row employee logs using CPU scikit-learn IsolationForest and MinMaxScaler.",
+  "overview": "ThreatWatch is an anomaly-scoring prototype operating on a generated 600-row synthetic employee dataset (20 synthetic employees over 30 days). It combines CPU scikit-learn IsolationForest (n_estimators=100, contamination=0.05) with MinMaxScaler and heuristic sub-scores. No labelled ground-truth evaluation exists, and the earlier web UI remains unlinked.",
+  "challenges": [
+    "Documenting exact CPU scikit-learn feature scaling and unsupervised scoring without overclaiming precision or F1.",
+    "Separating verified offline Python scoring code from defective hardcoded metrics in the legacy frontend prototype."
+  ],
   "tier": "standard",
   "stages": ["server", "screen"],
   "inkVar": "--ink-threat",

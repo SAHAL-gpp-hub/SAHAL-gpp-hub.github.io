@@ -1,0 +1,75 @@
+---
+const ROLES = [
+  {
+    id: 'admin',
+    label: 'Admin',
+    scope: 'RBAC administration, CSV student import, year-end promotion, optional admin 2FA.',
+    surface: 'Synthetic seed dataset: bulk student onboarding, fee records, and admin audit routes.',
+  },
+  {
+    id: 'teacher',
+    label: 'Teacher',
+    scope: 'Class attendance entry and subject marks recording scoped to assigned classes.',
+    surface: 'Feeds PostgreSQL 15 + SQLAlchemy tables (19,800 attendance & 20,160 synthetic mark rows).',
+  },
+  {
+    id: 'student',
+    label: 'Student',
+    scope: 'Read-only access to personal attendance summaries, fee status, and PDF marksheets.',
+    surface: 'Marksheets generated server-side via FastAPI pdf.py on synthetic demonstration records.',
+  },
+  {
+    id: 'parent',
+    label: 'Parent',
+    scope: 'Role-scoped view of linked ward attendance, fee ledger status, and published marksheets.',
+    surface: 'No real student data is shipped; public demo stays SSO-gated until security & CI fixes.',
+  },
+] as const;
+---
+
+<section class="card" aria-labelledby="iqra-roles-heading">
+  <div class="stage-header">
+    <h2 id="iqra-roles-heading" style="font-size: 28px;">Role-Scoped Workflow Switcher</h2>
+    <span class="chip">Synthetic Seed Data</span>
+  </div>
+  <p class="prose" style="margin-top: 6px;">
+    Select a role to inspect RBAC boundaries across FastAPI, PostgreSQL 15, PDF marksheets, and
+    year-end promotion.
+  </p>
+
+  <div class="actions-row" role="group" aria-label="Iqra SMS user roles">
+    {
+      ROLES.map((r, idx) => (
+        <button
+          type="button"
+          class="btn btn-outline"
+          data-iqra-role={r.id}
+          data-scope={r.scope}
+          data-surface={r.surface}
+          aria-pressed={idx === 0 ? 'true' : 'false'}
+        >
+          {r.label}
+        </button>
+      ))
+    }
+  </div>
+
+  <div class="card" style="margin-top: 14px; background: var(--raised);" aria-live="polite">
+    <p id="iqra-role-scope" style="font-weight: 500;">{ROLES[0].scope}</p>
+    <p id="iqra-role-surface" class="fig-key" style="margin-top: 8px;">{ROLES[0].surface}</p>
+  </div>
+</section>
+
+<script>
+  const roleBtns = document.querySelectorAll<HTMLButtonElement>('[data-iqra-role]');
+  const scopeEl = document.getElementById('iqra-role-scope');
+  const surfaceEl = document.getElementById('iqra-role-surface');
+
+  roleBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      roleBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      if (scopeEl) scopeEl.textContent = btn.dataset.scope ?? '';
+      if (surfaceEl) surfaceEl.textContent = btn.dataset.surface ?? '';
+    });
+  });
+</script>

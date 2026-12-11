@@ -3,6 +3,12 @@
   "order": 2,
   "title": "BindPoint",
   "tagline": "FastAPI and React print workflow with server-side PyMuPDF geometry pricing and unique UTR verification.",
+  "overview": "BindPoint streamlines campus print-job submission and verification between students and print-desk admins. PyMuPDF inspects uploaded PDF page geometry before FastAPI locks pricing on the server. Manual UPI payments use standard upi:// deep links gated by unique 12-digit UTR validation and ReportLab receipts.",
+  "challenges": [
+    "Preventing client-side price manipulation by computing page counts and duplex rates strictly in FastAPI pricing.py.",
+    "Supporting zero-fee manual UPI verification with idempotent 12-digit UTR uniqueness enforcement.",
+    "Accounting for free-tier Render backend cold starts on idle requests."
+  ],
   "tier": "flagship",
   "stages": ["server", "screen"],
   "inkVar": "--ink-bind",

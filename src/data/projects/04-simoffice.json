@@ -4,6 +4,12 @@
   "title": "SimOffice",
   "metaTitle": "SimOffice (cyber training simulation)",
   "tagline": "Specification-first multi-user cyber drill workspace with Babylon.js 7, Colyseus, NestJS, and dockerode.",
+  "overview": "SimOffice (cyber training simulation) is a specification-first architecture for multi-user incident response drills. Its codebase pairs a Babylon.js 7 + Colyseus client with a NestJS backend, Kysely/PostgreSQL, Redis, and a dockerode sandbox orchestrator. Because runtime drills and security hardening remain unverified, it ships strictly as a specification explorer.",
+  "challenges": [
+    "Coordinating multi-service state across Babylon.js 7 clients, Colyseus TeamRoom, NestJS, and container orchestration.",
+    "Moving from client-authoritative movement (TeamRoom.ts#L62) to server-validated coordinates.",
+    "Resolving DI test-suite failures and replacing development secret fallbacks before runtime sign-off."
+  ],
   "tier": "standard",
   "stages": ["server", "screen"],
   "inkVar": "--ink-sim",

@@ -149,6 +149,12 @@
     background: var(--surface);
   }
 
+  .btn[aria-pressed='true'] {
+    background: var(--inverse-bg);
+    color: var(--inverse-text);
+    border-color: var(--inverse-bg);
+  }
+
   .main-shell {
     flex: 1 0 auto;
     padding-block: clamp(28px, 4vw, 52px);

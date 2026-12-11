@@ -1,0 +1,88 @@
+---
+const PIPELINE_STEPS = [
+  {
+    id: 'upload',
+    step: '01 Upload & PyMuPDF',
+    module: 'backend/app/core/pdf.py',
+    detail:
+      'Inspects uploaded PDF page count, page dimensions (A4 verification), and colour/duplex flags before any price is quoted.',
+    sample: 'Sample check: 12 pages · A4 · duplex=true',
+  },
+  {
+    id: 'pricing',
+    step: '02 Server Pricing Lock',
+    module: 'backend/app/core/pricing.py',
+    detail:
+      'Computes print totals strictly on the FastAPI backend so client requests cannot tamper with page counts or unit rates.',
+    sample: 'Server calculates total from verified PyMuPDF metadata',
+  },
+  {
+    id: 'utr',
+    step: '03 Manual UPI + UTR',
+    module: 'backend/app/api/v1/payments.py',
+    detail:
+      'Builds standard upi:// deep links and QR prompts (Step5Payment.tsx) and enforces unique 12-digit UTR submission for admin review.',
+    sample: 'Zero payment gateway fees; manual 12-digit UTR uniqueness check',
+  },
+  {
+    id: 'receipt',
+    step: '04 ReportLab Receipt',
+    module: 'backend/app/core/receipt.py',
+    detail:
+      'Generates printable PDF receipts via ReportLab after order approval; no packing slips or manifests are generated.',
+    sample: 'Output: printable PDF receipt for approved job',
+  },
+] as const;
+---
+
+<section class="card" aria-labelledby="bp-pipeline-heading">
+  <div class="stage-header">
+    <h2 id="bp-pipeline-heading" style="font-size: 28px;">Interactive Pipeline Walkthrough</h2>
+    <span class="chip">Backend-Authoritative</span>
+  </div>
+  <p class="prose" style="margin-top: 6px;">
+    Inspect each stage of the FastAPI print workflow from PyMuPDF geometry inspection to manual
+    12-digit UTR approval.
+  </p>
+
+  <div class="actions-row" role="group" aria-label="BindPoint pipeline stages">
+    {
+      PIPELINE_STEPS.map((s, idx) => (
+        <button
+          type="button"
+          class="btn btn-outline"
+          data-bp-step={s.id}
+          aria-pressed={idx === 0 ? 'true' : 'false'}
+        >
+          {s.step}
+        </button>
+      ))
+    }
+  </div>
+
+  <div id="bp-stage-panel" class="card" style="margin-top: 14px; background: var(--raised);" aria-live="polite">
+    <p style="font-family: var(--font-mono); font-size: 12px; color: var(--ink-bind);" id="bp-step-mod">
+      {PIPELINE_STEPS[0].module}
+    </p>
+    <p id="bp-step-detail" style="margin-top: 6px;">{PIPELINE_STEPS[0].detail}</p>
+    <p id="bp-step-sample" class="fig-key">{PIPELINE_STEPS[0].sample}</p>
+  </div>
+</section>
+
+<script define:vars={{ PIPELINE_STEPS }}>
+  const btns = document.querySelectorAll('[data-bp-step]');
+  const modEl = document.getElementById('bp-step-mod');
+  const detailEl = document.getElementById('bp-step-detail');
+  const sampleEl = document.getElementById('bp-step-sample');
+
+  btns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-bp-step');
+      const step = PIPELINE_STEPS.find((s) => s.id === id) || PIPELINE_STEPS[0];
+      btns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      if (modEl) modEl.textContent = step.module;
+      if (detailEl) detailEl.textContent = step.detail;
+      if (sampleEl) sampleEl.textContent = step.sample;
+    });
+  });
+</script>
