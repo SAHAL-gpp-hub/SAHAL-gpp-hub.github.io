@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" width="720" height="260" role="img" aria-label="ThreatWatch dark-theme method diagram: 600 synthetic rows into MinMaxScaler and CPU IsolationForest">
   <rect x="0.5" y="0.5" width="719" height="259" rx="6" fill="#131518" stroke="#E75357" stroke-dasharray="2 3" stroke-width="1.5" />
   <line x1="24" y1="54" x2="696" y2="54" stroke="#2A2E34" stroke-width="1" />
-  <text x="24" y="36" fill="#ECEAE4" font-family="ui-monospace, Menlo, monospace" font-size="13">PLATE 05 // THREATWATCH · SYNTHETIC SCORING METHOD</text>
+  <text x="24" y="36" fill="#ECEAE4" font-family="ui-monospace, Menlo, monospace" font-size="13">PLATE 06 // THREATWATCH · SYNTHETIC SCORING METHOD</text>
   <text x="516" y="36" fill="#E75357" font-family="ui-monospace, Menlo, monospace" font-size="12">0 LABELLED F1 EVAL</text>
 
   <rect x="28" y="82" width="196" height="104" rx="4" fill="#1A1D21" stroke="#E75357" stroke-width="1.5" />
@@ -21,5 +21,5 @@
   <text x="510" y="132" fill="#E75357" font-family="ui-monospace, Menlo, monospace" font-size="12">MinMaxScaler</text>
   <text x="510" y="152" fill="#9A9EA5" font-family="ui-monospace, Menlo, monospace" font-size="11">0 tests · 0 CI</text>
 
-  <text x="28" y="232" fill="#9A9EA5" font-family="ui-monospace, Menlo, monospace" font-size="11">LEDGER TW-001 · train_model_v2.py@a990ce4 · Synthetic prototype only</text>
+  <text x="28" y="232" fill="#9A9EA5" font-family="ui-monospace, Menlo, monospace" font-size="11">REF: train_model_v2.py@a990ce4 · Synthetic prototype only</text>
 </svg>

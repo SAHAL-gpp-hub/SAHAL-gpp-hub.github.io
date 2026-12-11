@@ -49,7 +49,7 @@
     }
   ],
   "limitations": [
-    "Interactive 3D HUD is SIMULATED via scripts/simulate-device.js; plant species and a verified hardware session recording remain open (LP-004).",
+    "Interactive 3D HUD is SIMULATED via scripts/simulate-device.js; plant species and a verified hardware session recording remain open.",
     "7 node:test prediction cases exist in server/test/predict.test.js but run manually with 0 CI workflows."
   ],
   "stack": ["ESP32 Arduino", "Node.js (http + ws)", "OLS Regression", "Three.js"],

@@ -11,7 +11,7 @@
   "pattern": "dashed-construction",
   "published": true,
   "verifiedCommit": "de47966b",
-  "repoWithheldNote": "Public source link withheld and repo unpinned pending configuration hardening and runtime verification (SO-002).",
+  "repoWithheldNote": "Public source link withheld and repo unpinned pending configuration hardening and runtime verification.",
   "statusChip": {
     "label": "SPEC-FIRST",
     "confirmedBy": "Sahal Mansiya",

@@ -32,7 +32,7 @@
     }
   ],
   "limitations": [
-    "Compiled cleanly in CI (run 29393531253), while live in-game video footage and CC0-1.0 scratch reference licensing review remain pending (HC-002)."
+    "Compiled cleanly in CI (run 29393531253), while live in-game video footage and CC0-1.0 scratch reference licensing review remain pending."
   ],
   "stack": ["Java 21", "Fabric 1.21.1", "Mixin", "GitHub Actions"],
   "images": [

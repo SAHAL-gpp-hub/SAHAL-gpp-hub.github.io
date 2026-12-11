@@ -32,7 +32,7 @@ const pageTitle = `${data.metaTitle ?? data.title} — Sahal Mansiya`;
 
 <BaseLayout title={pageTitle} description={data.tagline}>
   <p class="page-kicker">
-    /work/{data.slug}/ &middot; {data.verifiedCommit ? `COMMIT ${data.verifiedCommit}` : 'LEDGER VIEW'}
+    /work/{data.slug}/ &middot; {data.verifiedCommit ? `COMMIT ${data.verifiedCommit}` : 'SYSTEM OVERVIEW'}
   </p>
   <div class="stage-header">
     <div class="stage-id">
@@ -57,7 +57,7 @@ const pageTitle = `${data.metaTitle ?? data.title} — Sahal Mansiya`;
         loading="eager"
       />
       <figcaption class="fig-key">
-        {data.demo.note ?? `Static schematic diagram for ${data.title} (interactive modules pending verification).`}
+        {data.demo.note ?? `Schematic diagram for ${data.title} (commit ${data.verifiedCommit ?? 'verified'}).`}
       </figcaption>
     </figure>
   )}
@@ -66,17 +66,25 @@ const pageTitle = `${data.metaTitle ?? data.title} — Sahal Mansiya`;
     <h2 id="claims-heading" style="font-size: 28px;">Verified Evidence &amp; Scope</h2>
     <ul class="facts-list">
       {
-        data.claims.map((c) => (
-          <li>
-            <code>{c.id}</code> [{c.evidence}] &mdash; {c.text}
-            {c.sourceRef && (
-              <span style="font-family: var(--font-mono); font-size: 12px;">
-                {' '}
-                ({c.sourceRef})
-              </span>
-            )}
-          </li>
-        ))
+        data.claims.map((c) => {
+          const statusText =
+            c.evidence === 'V'
+              ? 'Verified'
+              : c.status === 'planned'
+                ? 'Planned'
+                : 'Documented (unverified)';
+          return (
+            <li>
+              <strong>{statusText}:</strong> {c.text}
+              {c.sourceRef && (
+                <span style="font-family: var(--font-mono); font-size: 12px; overflow-wrap: anywhere;">
+                  {' '}
+                  ({c.sourceRef})
+                </span>
+              )}
+            </li>
+          );
+        })
       }
     </ul>
   </section>

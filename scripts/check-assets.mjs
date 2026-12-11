@@ -17,7 +17,14 @@ const manifestText = fs.existsSync(manifestPath) ? fs.readFileSync(manifestPath,
 const licencesText = fs.existsSync(licencesPath) ? fs.readFileSync(licencesPath, 'utf8') : '';
 
 const SVG_MAX_BYTES = 50 * 1024;
-const DISALLOWED_SVG_CONSTRUCTS = /<(script|style|animate|animateTransform|foreignObject)\b|@keyframes/i;
+const DISALLOWED_SVG_CONSTRUCTS =
+  /<(script|style|animate|animateTransform|animateMotion|set|foreignObject)\b|@keyframes|\bon[a-z]+\s*=|javascript:/i;
+
+const manifestRows = new Map();
+for (const line of manifestText.split('\n')) {
+  const m = line.match(/^\|\s*`([^`]+)`\s*\|\s*[^|]+\|\s*(\d+)\s*\|\s*`([a-f0-9]{64})`\s*\|$/i);
+  if (m) manifestRows.set(m[1], { bytes: Number(m[2]), sha: m[3].toLowerCase() });
+}
 
 function walkFiles(dir, out = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -33,13 +40,21 @@ const publicFiles = walkFiles(publicDir)
   .filter((rel) => !['MANIFEST.md', 'LICENCES.md'].includes(rel) && !rel.startsWith('fonts/LICENCES/'))
   .sort();
 
+const publicSet = new Set(publicFiles);
+for (const mRel of manifestRows.keys()) {
+  if (!publicSet.has(mRel)) {
+    errors.push(`Orphan row in public/MANIFEST.md: ${mRel} does not exist in public/.`);
+  }
+}
+
 for (const rel of publicFiles) {
   const abs = path.join(publicDir, rel);
   const buf = fs.readFileSync(abs);
   const sha = crypto.createHash('sha256').update(buf).digest('hex');
+  const row = manifestRows.get(rel);
 
-  if (!manifestText.includes(rel) || !manifestText.includes(sha)) {
-    errors.push(`Asset ${rel} missing from public/MANIFEST.md or SHA-256 mismatch (${sha}).`);
+  if (!row || row.sha !== sha || row.bytes !== buf.byteLength) {
+    errors.push(`Asset ${rel} missing from public/MANIFEST.md or SHA-256/bytes mismatch (${sha}).`);
   }
   if (!licencesText.includes(rel)) {
     errors.push(`Asset ${rel} missing licence row in public/LICENCES.md.`);
