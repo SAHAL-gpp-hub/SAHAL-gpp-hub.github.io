@@ -36,6 +36,7 @@ const canonicalUrl = new URL(canonicalPath, Astro.site).toString();
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%2316171A'/%3E%3Ccircle cx='8' cy='8' r='3' fill='%23F7F5F0'/%3E%3C/svg%3E" />
     <link rel="canonical" href={canonicalUrl} />
     <script is:inline>
       (() => {
@@ -72,7 +73,6 @@ const canonicalUrl = new URL(canonicalPath, Astro.site).toString();
             type="button"
             id="theme-toggle"
             class="btn btn-outline"
-            aria-label="Toggle color theme"
             aria-pressed="false"
           >
             Theme

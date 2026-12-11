@@ -66,7 +66,7 @@ describe('Evidence gate rules (1-9)', () => {
     assert.equal(res.errors.length, 0);
   });
 
-  it('Rule 2: fails on missing image alt and un-anonymised SMS screenshot', () => {
+  it('Rule 2: fails on missing image alt and un-anonymised SMS screenshot, passes anonymised SMS', () => {
     const f = makeValidFixture();
     f.images = [
       { src: '/images/no-alt.png', alt: '   ', category: 'diagram' },
@@ -74,6 +74,10 @@ describe('Evidence gate rules (1-9)', () => {
     ];
     const res = validateProjectRecord(f, { now: FIXED_NOW });
     assert.equal(res.errors.filter((e) => e.includes('[Rule 2]')).length, 2);
+
+    const ok = makeValidFixture();
+    ok.images = [{ src: '/images/sms-ok.png', alt: 'Anonymised SMS', category: 'sms-screenshot', anonymised: true }];
+    assert.equal(validateProjectRecord(ok, { now: FIXED_NOW }).errors.length, 0);
   });
 
   it('Rule 3: fails when 3D model omits licenseRef', () => {
@@ -108,14 +112,15 @@ describe('Evidence gate rules (1-9)', () => {
     assert.ok(res.errors.some((e) => e.includes('[Rule 5]')));
   });
 
-  it('Rule 6: fails when time-sensitive metric omits asOfDate', () => {
+  it('Rule 6: fails when time-sensitive metric or claim omits asOfDate', () => {
     const f = makeValidFixture();
     f.timeSensitiveMetrics = [{ label: 'Latest downloads', value: '12' }];
+    f.claims![0]!.timeSensitive = true;
     const res = validateProjectRecord(f, { now: FIXED_NOW });
-    assert.ok(res.errors.some((e) => e.includes('[Rule 6]')));
+    assert.equal(res.errors.filter((e) => e.includes('[Rule 6]')).length, 2);
   });
 
-  it('Rule 7: fails on placeholder # link or non-HTTPS external link', () => {
+  it('Rule 7: fails on placeholder # link or non-HTTPS external link, passes https:// external link', () => {
     const f = makeValidFixture();
     f.links = [
       { label: 'Broken', url: '#', kind: 'internal' },
@@ -123,6 +128,10 @@ describe('Evidence gate rules (1-9)', () => {
     ];
     const res = validateProjectRecord(f, { now: FIXED_NOW });
     assert.equal(res.errors.filter((e) => e.includes('[Rule 7]')).length, 2);
+
+    const ok = makeValidFixture();
+    ok.links = [{ label: 'Repo', url: 'https://example.com/repo', kind: 'external' }];
+    assert.equal(validateProjectRecord(ok, { now: FIXED_NOW }).errors.length, 0);
   });
 
   it('Rule 8: blocks stale verification (>7d / >24h) on release, warns only (>180d) on periodic review', () => {

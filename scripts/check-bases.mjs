@@ -30,10 +30,11 @@ function walkHtml(dir, out = []) {
 }
 
 function buildAndVerify(base) {
+  const distDir = path.resolve(process.cwd(), 'dist');
+  fs.rmSync(distDir, { recursive: true, force: true });
   const env = { ...process.env, SITE_BASE: base };
   execFileSync('npx', ['astro', 'build'], { stdio: 'inherit', env });
 
-  const distDir = path.resolve(process.cwd(), 'dist');
   const htmlFiles = walkHtml(distDir);
   if (htmlFiles.length < EXPECTED_ROUTES.length) {
     throw new Error(`Expected >= ${EXPECTED_ROUTES.length} HTML files for base="${base}", got ${htmlFiles.length}`);
@@ -56,7 +57,7 @@ function buildAndVerify(base) {
     if (/manasiyasahal98@gmail\.com|linkedin\.com/i.test(html)) {
       throw new Error(`Disallowed contact link leaked in ${relFile}`);
     }
-    if (/\b(chatgpt|claude|gemini|copilot|antigravity|ai-generated|ai-assisted)\b/i.test(html)) {
+    if (/\b(chatgpt|claude|gemini|copilot|antigravity|llm|ai-generated|ai-assisted|prompt engineering)\b/i.test(html)) {
       throw new Error(`Disallowed AI-workflow term leaked in ${relFile}`);
     }
 
@@ -91,5 +92,5 @@ function buildAndVerify(base) {
   console.log(`Dual-base & offline link check PASSED for SITE_BASE="${base || '/'}" (${htmlFiles.length} HTML files).`);
 }
 
-buildAndVerify('');
 buildAndVerify('/portfolio-next');
+buildAndVerify('');
