@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" width="720" height="260" role="img" aria-label="BindPoint light-theme print workflow diagram: PyMuPDF check, server pricing, manual 12-digit UTR, and ReportLab receipt">
+  <rect x="0.5" y="0.5" width="719" height="259" rx="6" fill="#FFFFFF" stroke="#BE326C" stroke-width="1.5" />
+  <line x1="16" y1="10" x2="16" y2="26" stroke="#BE326C" stroke-width="1.5" />
+  <line x1="8" y1="18" x2="24" y2="18" stroke="#BE326C" stroke-width="1.5" />
+  <line x1="704" y1="10" x2="704" y2="26" stroke="#BE326C" stroke-width="1.5" />
+  <line x1="696" y1="18" x2="712" y2="18" stroke="#BE326C" stroke-width="1.5" />
+  <text x="36" y="36" fill="#16171A" font-family="ui-monospace, Menlo, monospace" font-size="13">PLATE 02 // BINDPOINT · SERVER PRICING &amp; UTR FLOW</text>
+  <text x="580" y="36" fill="#BE326C" font-family="ui-monospace, Menlo, monospace" font-size="12">LIVE DEMO</text>
+  <line x1="24" y1="54" x2="696" y2="54" stroke="#DDD8CC" stroke-width="1" />
+
+  <rect x="28" y="84" width="150" height="102" rx="4" fill="#EFECE4" stroke="#BE326C" stroke-width="1.5" />
+  <text x="42" y="110" fill="#BE326C" font-family="ui-monospace, Menlo, monospace" font-size="12">01 PDF CHECK</text>
+  <text x="42" y="134" fill="#16171A" font-family="ui-monospace, Menlo, monospace" font-size="12">PyMuPDF (pdf.py)</text>
+  <text x="42" y="156" fill="#62666D" font-family="ui-monospace, Menlo, monospace" font-size="11">A4 &amp; duplex count</text>
+
+  <line x1="178" y1="135" x2="210" y2="135" stroke="#BE326C" stroke-width="2" />
+  <rect x="210" y="84" width="150" height="102" rx="4" fill="#EFECE4" stroke="#BE326C" stroke-width="1.5" />
+  <text x="224" y="110" fill="#BE326C" font-family="ui-monospace, Menlo, monospace" font-size="12">02 PRICING</text>
+  <text x="224" y="134" fill="#16171A" font-family="ui-monospace, Menlo, monospace" font-size="12">pricing.py</text>
+  <text x="224" y="156" fill="#62666D" font-family="ui-monospace, Menlo, monospace" font-size="11">Server-only lock</text>
+
+  <line x1="360" y1="135" x2="392" y2="135" stroke="#BE326C" stroke-width="2" />
+  <rect x="392" y="84" width="144" height="102" rx="4" fill="#EFECE4" stroke="#BE326C" stroke-width="1.5" />
+  <text x="406" y="110" fill="#BE326C" font-family="ui-monospace, Menlo, monospace" font-size="12">03 PAYMENT</text>
+  <text x="406" y="134" fill="#16171A" font-family="ui-monospace, Menlo, monospace" font-size="12">upi:// + QR</text>
+  <text x="406" y="156" fill="#62666D" font-family="ui-monospace, Menlo, monospace" font-size="11">12-digit UTR</text>
+
+  <line x1="536" y1="135" x2="564" y2="135" stroke="#BE326C" stroke-width="2" />
+  <rect x="564" y="84" width="128" height="102" rx="4" fill="#EFECE4" stroke="#848589" stroke-width="1.5" />
+  <text x="576" y="110" fill="#16171A" font-family="ui-monospace, Menlo, monospace" font-size="12">04 RECEIPT</text>
+  <text x="576" y="134" fill="#BE326C" font-family="ui-monospace, Menlo, monospace" font-size="12">ReportLab</text>
+  <text x="576" y="156" fill="#62666D" font-family="ui-monospace, Menlo, monospace" font-size="11">PDF output</text>
+
+  <text x="28" y="232" fill="#62666D" font-family="ui-monospace, Menlo, monospace" font-size="11">LEDGER BP-001/BP-002 · pricing.py@fba97a9 · Free Render backend sleeps idle</text>
+</svg>

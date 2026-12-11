@@ -1,0 +1,38 @@
+---
+import { withBase } from '../lib/paths';
+
+export interface Props {
+  lightSrc: string;
+  darkSrc: string;
+  alt: string;
+  width?: number;
+  height?: number;
+  loading?: 'lazy' | 'eager';
+}
+
+const {
+  lightSrc,
+  darkSrc,
+  alt,
+  width = 720,
+  height = 260,
+  loading = 'lazy',
+} = Astro.props;
+---
+
+<img
+  class="theme-img-light"
+  src={withBase(lightSrc)}
+  alt={alt}
+  width={width}
+  height={height}
+  loading={loading}
+/>
+<img
+  class="theme-img-dark"
+  src={withBase(darkSrc)}
+  alt={alt}
+  width={width}
+  height={height}
+  loading={loading}
+/>

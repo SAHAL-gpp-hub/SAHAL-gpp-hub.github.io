@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" width="720" height="260" role="img" aria-label="Living Plant dark-theme circuit and dataflow diagram: GPIO 34 ADC1 60 ms pulse to Node.js WebSocket and OLS prediction">
+  <rect x="0.5" y="0.5" width="719" height="259" rx="6" fill="#131518" stroke="#5E9B4A" stroke-width="1.5" />
+  <line x1="24" y1="54" x2="696" y2="54" stroke="#2A2E34" stroke-width="1" />
+  <text x="24" y="36" fill="#ECEAE4" font-family="ui-monospace, Menlo, monospace" font-size="13">PLATE 01 // LIVING PLANT · CIRCUIT &amp; DATAFLOW</text>
+  <text x="518" y="36" fill="#5E9B4A" font-family="ui-monospace, Menlo, monospace" font-size="12">MONITOR-ONLY (NO PUMP)</text>
+
+  <rect x="24" y="80" width="150" height="108" rx="4" fill="#1A1D21" stroke="#5E9B4A" stroke-width="1.5" />
+  <text x="36" y="106" fill="#5E9B4A" font-family="ui-monospace, Menlo, monospace" font-size="12">01 PROBES</text>
+  <text x="36" y="130" fill="#ECEAE4" font-family="ui-monospace, Menlo, monospace" font-size="12">Soil ADC1 GPIO34</text>
+  <text x="36" y="150" fill="#9A9EA5" font-family="ui-monospace, Menlo, monospace" font-size="11">Tank HW-038 GPIO35</text>
+  <text x="36" y="168" fill="#9A9EA5" font-family="ui-monospace, Menlo, monospace" font-size="11">DHT11 GPIO27</text>
+
+  <line x1="174" y1="134" x2="204" y2="134" stroke="#5E9B4A" stroke-width="2" />
+  <polygon points="204,129 212,134 204,139" fill="#5E9B4A" />
+
+  <rect x="212" y="80" width="150" height="108" rx="4" fill="#1A1D21" stroke="#D97F54" stroke-width="1.5" />
+  <text x="224" y="106" fill="#D97F54" font-family="ui-monospace, Menlo, monospace" font-size="12">02 ESP32 LOOP</text>
+  <text x="224" y="130" fill="#ECEAE4" font-family="ui-monospace, Menlo, monospace" font-size="12">GPIO25 60ms pulse</text>
+  <text x="224" y="150" fill="#9A9EA5" font-family="ui-monospace, Menlo, monospace" font-size="11">2s WebSocket send</text>
+  <text x="224" y="168" fill="#9A9EA5" font-family="ui-monospace, Menlo, monospace" font-size="11">45% / 15% LEDs</text>
+
+  <line x1="362" y1="134" x2="392" y2="134" stroke="#D97F54" stroke-width="2" />
+  <polygon points="392,129 400,134 392,139" fill="#D97F54" />
+
+  <rect x="400" y="80" width="150" height="108" rx="4" fill="#1A1D21" stroke="#5E9B4A" stroke-width="1.5" />
+  <text x="412" y="106" fill="#5E9B4A" font-family="ui-monospace, Menlo, monospace" font-size="12">03 NODE + OLS</text>
+  <text x="412" y="130" fill="#ECEAE4" font-family="ui-monospace, Menlo, monospace" font-size="12">http + ws + 7d JSON</text>
+  <text x="412" y="150" fill="#9A9EA5" font-family="ui-monospace, Menlo, monospace" font-size="11">&gt;=10 pts / &gt;=10 min</text>
+  <text x="412" y="168" fill="#9A9EA5" font-family="ui-monospace, Menlo, monospace" font-size="11">3h alert cooldown</text>
+
+  <line x1="550" y1="134" x2="580" y2="134" stroke="#5E9B4A" stroke-width="2" />
+  <polygon points="580,129 588,134 580,139" fill="#5E9B4A" />
+
+  <rect x="588" y="80" width="108" height="108" rx="4" fill="#1A1D21" stroke="#676A6F" stroke-dasharray="4 3" stroke-width="1.5" />
+  <text x="600" y="106" fill="#ECEAE4" font-family="ui-monospace, Menlo, monospace" font-size="12">04 HUD</text>
+  <text x="600" y="130" fill="#5E9B4A" font-family="ui-monospace, Menlo, monospace" font-size="12">Three.js</text>
+  <text x="600" y="150" fill="#9A9EA5" font-family="ui-monospace, Menlo, monospace" font-size="11">SIMULATED</text>
+  <text x="600" y="168" fill="#9A9EA5" font-family="ui-monospace, Menlo, monospace" font-size="11">dry in X h</text>
+
+  <text x="24" y="232" fill="#9A9EA5" font-family="ui-monospace, Menlo, monospace" font-size="11">LEDGER LP-001/LP-002/LP-003 · living_plant_esp32.ino@5838175 · SIMULATED TWIN</text>
+</svg>

@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SignalMap from '../components/SignalMap.astro';
 import ProjectGlyph from '../components/ProjectGlyph.astro';
+import ThemedDiagram from '../components/ThemedDiagram.astro';
 import { withBase } from '../lib/paths';
 import { VERIFIED_DECISIONS } from '../data/decisions';
 
@@ -60,7 +61,8 @@ const domainSummary = stageLabels
     <div class="stage-list">
       {
         flagships.map(({ data }) => {
-          const poster = data.images[0];
+          const lightDiagram = data.images.find((i) => i.theme === 'light') ?? data.images[0];
+          const darkDiagram = data.images.find((i) => i.theme === 'dark') ?? lightDiagram;
           return (
             <article class="stage-card stage-card--split">
               <div>
@@ -101,14 +103,12 @@ const domainSummary = stageLabels
                 </div>
               </div>
 
-              {poster && (
+              {lightDiagram && darkDiagram && (
                 <figure class="poster-box">
-                  <img
-                    src={withBase(poster.src)}
-                    alt={poster.alt}
-                    width="720"
-                    height="260"
-                    loading="lazy"
+                  <ThemedDiagram
+                    lightSrc={lightDiagram.src}
+                    darkSrc={darkDiagram.src}
+                    alt={lightDiagram.alt}
                   />
                   <figcaption class="fig-key">
                     {data.demo.note ?? `Commit ${data.verifiedCommit ?? 'verified'}`}

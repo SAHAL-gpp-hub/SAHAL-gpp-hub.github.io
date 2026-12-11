@@ -46,7 +46,20 @@
     "Strictly SPEC-FIRST and unpinned until configuration hardening and live runtime checks pass."
   ],
   "stack": ["Babylon.js 7", "Colyseus", "NestJS", "PostgreSQL", "dockerode"],
-  "images": [],
+  "images": [
+    {
+      "src": "/diagrams/simoffice-light.svg",
+      "alt": "SimOffice specified architecture diagram: Babylon.js 7, Colyseus, NestJS TeamRoom, and dockerode.",
+      "category": "diagram",
+      "theme": "light"
+    },
+    {
+      "src": "/diagrams/simoffice-dark.svg",
+      "alt": "SimOffice specified architecture diagram: Babylon.js 7, Colyseus, NestJS TeamRoom, and dockerode.",
+      "category": "diagram",
+      "theme": "dark"
+    }
+  ],
   "models3d": [],
   "timeSensitiveMetrics": [],
   "links": [

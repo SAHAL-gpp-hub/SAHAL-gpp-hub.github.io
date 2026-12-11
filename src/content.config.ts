@@ -22,6 +22,7 @@ const imageSchema = z.object({
   src: z.string().min(1),
   alt: z.string(),
   category: z.enum(['diagram', 'screenshot', 'sms-screenshot', 'poster']).default('diagram'),
+  theme: z.enum(['light', 'dark', 'both']).optional(),
   anonymised: z.boolean().optional(),
 });
 

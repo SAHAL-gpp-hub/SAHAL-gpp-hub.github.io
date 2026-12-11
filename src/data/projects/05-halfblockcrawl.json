@@ -35,7 +35,20 @@
     "Compiled cleanly in CI (run 29393531253), while live in-game video footage and CC0-1.0 scratch reference licensing review remain pending (HC-002)."
   ],
   "stack": ["Java 21", "Fabric 1.21.1", "Mixin", "GitHub Actions"],
-  "images": [],
+  "images": [
+    {
+      "src": "/diagrams/halfblockcrawl-light.svg",
+      "alt": "HalfBlockCrawl verified hitbox comparator: vanilla 0.6 x 0.6 swimming versus HalfBlockCrawl 0.6 x 0.5 Mixin.",
+      "category": "diagram",
+      "theme": "light"
+    },
+    {
+      "src": "/diagrams/halfblockcrawl-dark.svg",
+      "alt": "HalfBlockCrawl verified hitbox comparator: vanilla 0.6 x 0.6 swimming versus HalfBlockCrawl 0.6 x 0.5 Mixin.",
+      "category": "diagram",
+      "theme": "dark"
+    }
+  ],
   "models3d": [],
   "timeSensitiveMetrics": [],
   "links": [

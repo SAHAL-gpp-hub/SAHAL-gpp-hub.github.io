@@ -55,9 +55,16 @@
   "stack": ["ESP32 Arduino", "Node.js (http + ws)", "OLS Regression", "Three.js"],
   "images": [
     {
-      "src": "/posters/living-plant-poster.svg",
-      "alt": "Botanical plate schematic: GPIO 34 ADC1 60 ms pulse to Node.js WebSocket and OLS prediction.",
-      "category": "poster"
+      "src": "/diagrams/living-plant-light.svg",
+      "alt": "Living Plant circuit and dataflow diagram: GPIO 34 ADC1 60 ms pulse to Node.js WebSocket and OLS prediction.",
+      "category": "diagram",
+      "theme": "light"
+    },
+    {
+      "src": "/diagrams/living-plant-dark.svg",
+      "alt": "Living Plant circuit and dataflow diagram: GPIO 34 ADC1 60 ms pulse to Node.js WebSocket and OLS prediction.",
+      "category": "diagram",
+      "theme": "dark"
     }
   ],
   "models3d": [],

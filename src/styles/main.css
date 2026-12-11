@@ -284,6 +284,27 @@
     border-radius: var(--radius-sm);
   }
 
+  .theme-img-dark {
+    display: none;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) .theme-img-light {
+      display: none;
+    }
+    :root:not([data-theme='light']) .theme-img-dark {
+      display: block;
+    }
+  }
+
+  :root[data-theme='dark'] .theme-img-light {
+    display: none;
+  }
+
+  :root[data-theme='dark'] .theme-img-dark {
+    display: block;
+  }
+
   .row-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));

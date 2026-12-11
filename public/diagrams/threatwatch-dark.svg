@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" width="720" height="260" role="img" aria-label="ThreatWatch dark-theme method diagram: 600 synthetic rows into MinMaxScaler and CPU IsolationForest">
+  <rect x="0.5" y="0.5" width="719" height="259" rx="6" fill="#131518" stroke="#E75357" stroke-dasharray="2 3" stroke-width="1.5" />
+  <line x1="24" y1="54" x2="696" y2="54" stroke="#2A2E34" stroke-width="1" />
+  <text x="24" y="36" fill="#ECEAE4" font-family="ui-monospace, Menlo, monospace" font-size="13">PLATE 05 // THREATWATCH · SYNTHETIC SCORING METHOD</text>
+  <text x="516" y="36" fill="#E75357" font-family="ui-monospace, Menlo, monospace" font-size="12">0 LABELLED F1 EVAL</text>
+
+  <rect x="28" y="82" width="196" height="104" rx="4" fill="#1A1D21" stroke="#E75357" stroke-width="1.5" />
+  <text x="42" y="108" fill="#E75357" font-family="ui-monospace, Menlo, monospace" font-size="12">01 SYNTHETIC CSV</text>
+  <text x="42" y="132" fill="#ECEAE4" font-family="ui-monospace, Menlo, monospace" font-size="12">600 rows (20 x 30d)</text>
+  <text x="42" y="152" fill="#9A9EA5" font-family="ui-monospace, Menlo, monospace" font-size="11">6 features (CPU)</text>
+
+  <line x1="224" y1="134" x2="258" y2="134" stroke="#E75357" stroke-width="2" />
+  <rect x="258" y="82" width="204" height="104" rx="4" fill="#1A1D21" stroke="#E75357" stroke-width="1.5" />
+  <text x="272" y="108" fill="#E75357" font-family="ui-monospace, Menlo, monospace" font-size="12">02 ISOLATION FOREST</text>
+  <text x="272" y="132" fill="#ECEAE4" font-family="ui-monospace, Menlo, monospace" font-size="12">n_estimators=100</text>
+  <text x="272" y="152" fill="#9A9EA5" font-family="ui-monospace, Menlo, monospace" font-size="11">contamination=0.05</text>
+
+  <line x1="462" y1="134" x2="496" y2="134" stroke="#E75357" stroke-width="2" />
+  <rect x="496" y="82" width="196" height="104" rx="4" fill="#1A1D21" stroke="#676A6F" stroke-width="1.5" />
+  <text x="510" y="108" fill="#ECEAE4" font-family="ui-monospace, Menlo, monospace" font-size="12">03 HEURISTIC SCORE</text>
+  <text x="510" y="132" fill="#E75357" font-family="ui-monospace, Menlo, monospace" font-size="12">MinMaxScaler</text>
+  <text x="510" y="152" fill="#9A9EA5" font-family="ui-monospace, Menlo, monospace" font-size="11">0 tests · 0 CI</text>
+
+  <text x="28" y="232" fill="#9A9EA5" font-family="ui-monospace, Menlo, monospace" font-size="11">LEDGER TW-001 · train_model_v2.py@a990ce4 · Synthetic prototype only</text>
+</svg>

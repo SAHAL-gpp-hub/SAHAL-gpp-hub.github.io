@@ -29,8 +29,10 @@ jobs:
           npm run check:evidence
           npm run test:evidence
 
-      - name: Run token contrast audit
-        run: npm run test:tokens
+      - name: Run token contrast and asset audit
+        run: |
+          npm run test:tokens
+          npm run test:assets
 
       - name: Typecheck and build both base modes
         run: |

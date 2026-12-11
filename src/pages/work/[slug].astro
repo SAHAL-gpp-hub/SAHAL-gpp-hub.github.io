@@ -2,6 +2,7 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProjectGlyph from '../../components/ProjectGlyph.astro';
+import ThemedDiagram from '../../components/ThemedDiagram.astro';
 import { withBase } from '../../lib/paths';
 
 export async function getStaticPaths() {
@@ -24,7 +25,8 @@ interface Props {
 
 const { entry, prev, next } = Astro.props;
 const { data } = entry;
-const poster = data.images[0];
+const lightDiagram = data.images.find((i) => i.theme === 'light') ?? data.images[0];
+const darkDiagram = data.images.find((i) => i.theme === 'dark') ?? lightDiagram;
 const pageTitle = `${data.metaTitle ?? data.title} — Sahal Mansiya`;
 ---
 
@@ -46,11 +48,16 @@ const pageTitle = `${data.metaTitle ?? data.title} — Sahal Mansiya`;
   </div>
   <p class="prose" style="margin-top: 12px;">{data.tagline}</p>
 
-  {poster && (
+  {lightDiagram && darkDiagram && (
     <figure class="poster-box" style="margin-top: 20px;">
-      <img src={withBase(poster.src)} alt={poster.alt} width="720" height="260" />
+      <ThemedDiagram
+        lightSrc={lightDiagram.src}
+        darkSrc={darkDiagram.src}
+        alt={lightDiagram.alt}
+        loading="eager"
+      />
       <figcaption class="fig-key">
-        {data.demo.note ?? `Static schematic poster for ${data.title} (interactive modules pending verification).`}
+        {data.demo.note ?? `Static schematic diagram for ${data.title} (interactive modules pending verification).`}
       </figcaption>
     </figure>
   )}

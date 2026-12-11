@@ -37,7 +37,20 @@
     "Existing live Vercel prototype displays hard-coded accuracy strings and client-side key references; unlinked pending remediation."
   ],
   "stack": ["Python", "scikit-learn", "IsolationForest", "MinMaxScaler"],
-  "images": [],
+  "images": [
+    {
+      "src": "/diagrams/threatwatch-light.svg",
+      "alt": "ThreatWatch synthetic scoring diagram: 600 synthetic rows into MinMaxScaler and CPU IsolationForest.",
+      "category": "diagram",
+      "theme": "light"
+    },
+    {
+      "src": "/diagrams/threatwatch-dark.svg",
+      "alt": "ThreatWatch synthetic scoring diagram: 600 synthetic rows into MinMaxScaler and CPU IsolationForest.",
+      "category": "diagram",
+      "theme": "dark"
+    }
+  ],
   "models3d": [],
   "timeSensitiveMetrics": [],
   "links": [

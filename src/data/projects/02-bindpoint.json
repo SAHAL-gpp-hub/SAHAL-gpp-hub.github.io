@@ -55,9 +55,16 @@
   "stack": ["FastAPI", "PyMuPDF", "ReportLab", "React", "TypeScript"],
   "images": [
     {
-      "src": "/posters/bindpoint-poster.svg",
-      "alt": "Print proof strip schematic: Upload PDF to PyMuPDF check, server pricing, ReportLab receipt, and 12-digit UTR gate.",
-      "category": "poster"
+      "src": "/diagrams/bindpoint-light.svg",
+      "alt": "BindPoint print workflow diagram: PyMuPDF check, server pricing, manual 12-digit UTR, and ReportLab receipt.",
+      "category": "diagram",
+      "theme": "light"
+    },
+    {
+      "src": "/diagrams/bindpoint-dark.svg",
+      "alt": "BindPoint print workflow diagram: PyMuPDF check, server pricing, manual 12-digit UTR, and ReportLab receipt.",
+      "category": "diagram",
+      "theme": "dark"
     }
   ],
   "models3d": [],

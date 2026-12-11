@@ -56,9 +56,16 @@
   "stack": ["FastAPI", "PostgreSQL 15", "SQLAlchemy", "React 19", "Pytest"],
   "images": [
     {
-      "src": "/posters/iqra-sms-poster.svg",
-      "alt": "Ruled ledger band schematic showing role-scoped RBAC, CSV import, PDF marksheets, and PostgreSQL 15 schema.",
-      "category": "poster"
+      "src": "/diagrams/iqra-sms-light.svg",
+      "alt": "Iqra SMS architecture diagram: RBAC, FastAPI + SQLAlchemy, PostgreSQL 15, and static pytest suite.",
+      "category": "diagram",
+      "theme": "light"
+    },
+    {
+      "src": "/diagrams/iqra-sms-dark.svg",
+      "alt": "Iqra SMS architecture diagram: RBAC, FastAPI + SQLAlchemy, PostgreSQL 15, and static pytest suite.",
+      "category": "diagram",
+      "theme": "dark"
     }
   ],
   "models3d": [],
