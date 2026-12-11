@@ -140,9 +140,10 @@ export function mountLivingPlantScene(
   stem.position.set(-0.55, 0.93, 0);
   plantGroup.add(stem);
 
+  const leafGeo = trackGeo(new THREE.SphereGeometry(0.18, 12, 10));
   const leafAngles = [0, 1.3, 2.6, 4.0, 5.2];
   leafAngles.forEach((angle, i) => {
-    const leaf = new THREE.Mesh(trackGeo(new THREE.SphereGeometry(0.18, 12, 10)), leafMat);
+    const leaf = new THREE.Mesh(leafGeo, leafMat);
     leaf.scale.set(1.5, 0.24, 0.75);
     leaf.position.set(-0.55 + Math.cos(angle) * 0.22, 0.92 + i * 0.08, Math.sin(angle) * 0.22);
     leaf.rotation.y = -angle;
@@ -269,6 +270,7 @@ export function mountLivingPlantScene(
     focusPart(id: HotspotId | null) {
       if (!id) {
         controls.target.copy(DEFAULT_TARGET);
+        controls.update();
         return;
       }
       const targetMap: Record<HotspotId, THREE.Vector3> = {

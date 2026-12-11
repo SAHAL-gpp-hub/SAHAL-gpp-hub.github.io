@@ -15,6 +15,7 @@
       viewBox="0 0 720 220"
       width="720"
       height="220"
+      style="width: 100%; height: auto;"
       role="img"
       aria-label="Interactive SVG hitbox comparator showing a 0.6 by 0.5 crawl hitbox clearing a low gap while 0.6 by 0.6 collides"
     >
@@ -86,7 +87,7 @@
     vanillaBox?.setAttribute('transform', `translate(${xVanilla.toFixed(1)}, 116)`);
 
     if (statusEl) {
-      if (xMod >= 250) {
+      if (xMod >= 310) {
         statusEl.textContent = `Traverse ${clamped}%: Mod (0.6x0.5, eye 0.4) passes smoothly under the 0.55-block ceiling (0.6x speed); Vanilla (0.6x0.6) is blocked at the threshold and canChangeIntoPose(STANDING) stays false.`;
       } else {
         statusEl.textContent = `Open space (${clamped}%): Both hitboxes clear; approaching 0.55-block gap threshold.`;

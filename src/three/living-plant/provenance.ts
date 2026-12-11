@@ -79,7 +79,7 @@ export function resolveProvenanceState(
   requested: ProvenanceState,
   sessionKind: 'hardware' | 'synthetic',
 ): ProvenanceState {
-  if (requested === 'RECORDED' && sessionKind !== 'hardware') {
+  if ((requested === 'RECORDED' || requested === 'LIVE') && sessionKind !== 'hardware') {
     return 'SIMULATED';
   }
   return requested;

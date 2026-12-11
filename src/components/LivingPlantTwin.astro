@@ -19,13 +19,13 @@ const initialEval = evaluateThresholds(initial);
     </span>
   </div>
   <p class="limit-note" role="status">
-    <strong>{badge.label}:</strong> {badge.banner}
+    {badge.banner}
   </p>
 
   <div
     id="living-plant-viewport"
     class="poster-box"
-    style="margin-top: 14px; min-height: 280px;"
+    style="margin-top: 14px;"
   >
     <ThemedDiagram
       lightSrc="/diagrams/living-plant-light.svg"
@@ -62,6 +62,7 @@ const initialEval = evaluateThresholds(initial);
       min="0"
       max={String(SIMULATED_SESSION.length - 1)}
       value="0"
+      aria-valuetext={initial.stepLabel}
       style="width: 100%; max-width: 420px; margin-top: 6px; min-height: 44px;"
     />
   </div>
@@ -72,37 +73,29 @@ const initialEval = evaluateThresholds(initial);
     style="margin-top: 12px;"
     aria-label="Simulated telemetry readings"
   >
-    <div class="swatch">
-      <div>
-        <dt style="font-size: 12px; color: var(--muted);">Soil Moisture (ADC1 GPIO 34)</dt>
-        <dd id="val-soil" style="margin: 0; font-family: var(--font-mono);">
-          {initial.soilMoisturePct}% {initialEval.soilWarningLed ? '(YELLOW LED <45%)' : '(OK)'}
-        </dd>
-      </div>
+    <div class="swatch" style="display: block;">
+      <dt style="font-size: 12px; color: var(--muted);">Soil Moisture (ADC1 GPIO 34)</dt>
+      <dd id="val-soil" style="margin: 0; font-family: var(--font-mono);">
+        {initial.soilMoisturePct}% {initialEval.soilWarningLed ? '(YELLOW LED <45%)' : '(OK)'}
+      </dd>
     </div>
-    <div class="swatch">
-      <div>
-        <dt style="font-size: 12px; color: var(--muted);">Tank Level (HW-038 GPIO 35)</dt>
-        <dd id="val-tank" style="margin: 0; font-family: var(--font-mono);">
-          {initial.tankLevelPct}% {initialEval.tankCriticalLed ? '(RED LED <=15%)' : '(OK)'}
-        </dd>
-      </div>
+    <div class="swatch" style="display: block;">
+      <dt style="font-size: 12px; color: var(--muted);">Tank Level (HW-038 GPIO 35)</dt>
+      <dd id="val-tank" style="margin: 0; font-family: var(--font-mono);">
+        {initial.tankLevelPct}% {initialEval.tankCriticalLed ? '(RED LED <=15%)' : '(OK)'}
+      </dd>
     </div>
-    <div class="swatch">
-      <div>
-        <dt style="font-size: 12px; color: var(--muted);">DHT11 (GPIO 27)</dt>
-        <dd id="val-dht" style="margin: 0; font-family: var(--font-mono);">
-          {initial.tempC} C &middot; {initial.humidityPct}% RH
-        </dd>
-      </div>
+    <div class="swatch" style="display: block;">
+      <dt style="font-size: 12px; color: var(--muted);">DHT11 (GPIO 27)</dt>
+      <dd id="val-dht" style="margin: 0; font-family: var(--font-mono);">
+        {initial.tempC} C &middot; {initial.humidityPct}% RH
+      </dd>
     </div>
-    <div class="swatch">
-      <div>
-        <dt style="font-size: 12px; color: var(--muted);">OLS Dry-Time Estimate</dt>
-        <dd id="val-ols" style="margin: 0; font-family: var(--font-mono);">
-          dry in {initial.dryInHours} h (SIMULATED)
-        </dd>
-      </div>
+    <div class="swatch" style="display: block;">
+      <dt style="font-size: 12px; color: var(--muted);">OLS Dry-Time Estimate</dt>
+      <dd id="val-ols" style="margin: 0; font-family: var(--font-mono);">
+        {initial.dryInHours !== null ? `dry in ${initial.dryInHours} h (SIMULATED)` : 'n/a (SIMULATED)'}
+      </dd>
     </div>
   </dl>
 
@@ -111,11 +104,11 @@ const initialEval = evaluateThresholds(initial);
       Inspect Rig Components (Keyboard &amp; 3D Hotspots):
     </p>
     <div class="actions-row" role="group" aria-label="Living Plant component hotspots">
-      <button type="button" class="btn btn-outline" data-hotspot="probe">Soil Probe</button>
-      <button type="button" class="btn btn-outline" data-hotspot="tank_shell">Tank (HW-038)</button>
-      <button type="button" class="btn btn-outline" data-hotspot="board">ESP32 + LEDs</button>
-      <button type="button" class="btn btn-outline" data-hotspot="dht">DHT11</button>
-      <button type="button" class="btn btn-outline" data-hotspot="plant">Plant Canopy</button>
+      <button type="button" class="btn btn-outline" data-hotspot="probe" aria-pressed="false">Soil Probe</button>
+      <button type="button" class="btn btn-outline" data-hotspot="tank_shell" aria-pressed="false">Tank (HW-038)</button>
+      <button type="button" class="btn btn-outline" data-hotspot="board" aria-pressed="false">ESP32 + LEDs</button>
+      <button type="button" class="btn btn-outline" data-hotspot="dht" aria-pressed="false">DHT11</button>
+      <button type="button" class="btn btn-outline" data-hotspot="plant" aria-pressed="false">Plant Canopy</button>
     </div>
     <p id="hotspot-detail" class="limit-note" aria-live="polite">
       Select any component button above to inspect pin mapping and threshold behavior.
@@ -160,6 +153,7 @@ const initialEval = evaluateThresholds(initial);
     currentReading = reading;
     const ev = evaluateThresholds(reading);
     if (stepLabel) stepLabel.textContent = reading.stepLabel;
+    scrubber?.setAttribute('aria-valuetext', reading.stepLabel);
     if (valSoil) {
       valSoil.textContent = `${reading.soilMoisturePct}% ${ev.soilWarningLed ? '(YELLOW LED <45%)' : '(OK)'}`;
     }
@@ -167,7 +161,12 @@ const initialEval = evaluateThresholds(initial);
       valTank.textContent = `${reading.tankLevelPct}% ${ev.tankCriticalLed ? '(RED LED <=15%)' : '(OK)'}`;
     }
     if (valDht) valDht.textContent = `${reading.tempC} C · ${reading.humidityPct}% RH`;
-    if (valOls) valOls.textContent = `dry in ${reading.dryInHours} h (SIMULATED)`;
+    if (valOls) {
+      valOls.textContent =
+        reading.dryInHours !== null
+          ? `dry in ${reading.dryInHours} h (SIMULATED)`
+          : 'n/a (SIMULATED)';
+    }
     twin?.updateReading(reading);
   }
 
@@ -177,10 +176,16 @@ const initialEval = evaluateThresholds(initial);
     renderTextReadings(reading);
   });
 
-  document.querySelectorAll<HTMLButtonElement>('[data-hotspot]').forEach((btn) => {
+  const hotspotBtns = document.querySelectorAll<HTMLButtonElement>('[data-hotspot]');
+  function setActiveHotspot(id: HotspotId | null) {
+    hotspotBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.hotspot === id)));
+    if (id && hotspotDetail) hotspotDetail.textContent = HOTSPOT_TEXT[id];
+  }
+
+  hotspotBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       const id = btn.dataset.hotspot as HotspotId;
-      if (hotspotDetail) hotspotDetail.textContent = HOTSPOT_TEXT[id];
+      setActiveHotspot(id);
       twin?.focusPart(id);
     });
   });
@@ -193,7 +198,7 @@ const initialEval = evaluateThresholds(initial);
       const { mountLivingPlantScene } = await import('../three/living-plant/scene');
       viewport.style.height = '340px';
       twin = mountLivingPlantScene(viewport, currentReading, (partId) => {
-        if (hotspotDetail) hotspotDetail.textContent = HOTSPOT_TEXT[partId];
+        setActiveHotspot(partId);
       });
       if (statusMsg) {
         statusMsg.textContent = `Interactive 3D twin active (${twin.getTriangleCount()} triangles rendered, orbit +/-35 deg, wheel zoom disabled).`;

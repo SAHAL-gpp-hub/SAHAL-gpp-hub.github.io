@@ -18,9 +18,11 @@ describe('Living Plant provenance & thresholds (Phase 5)', () => {
     assert.equal(glyphs.size, 4);
   });
 
-  it('refuses RECORDED unless session kind is hardware', () => {
+  it('refuses RECORDED and LIVE unless session kind is hardware', () => {
     assert.equal(resolveProvenanceState('RECORDED', 'synthetic'), 'SIMULATED');
+    assert.equal(resolveProvenanceState('LIVE', 'synthetic'), 'SIMULATED');
     assert.equal(resolveProvenanceState('RECORDED', 'hardware'), 'RECORDED');
+    assert.equal(resolveProvenanceState('LIVE', 'hardware'), 'LIVE');
   });
 
   it('evaluates soil warning (<45%) and tank critical (<=15%) thresholds accurately', () => {
