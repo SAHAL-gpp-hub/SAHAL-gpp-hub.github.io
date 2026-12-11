@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../lib/paths';
+import { PLANNED_WORK_STUBS } from '../data/routes';
+---
+
+<BaseLayout title="Sahal Mansiya — Engineering Portfolio (Shell)">
+  <p class="page-kicker">PHASE 2 SHELL &middot; NOT YET PUBLISHED</p>
+  <h1 class="page-title">Sensor, firmware, server, screen.</h1>
+  <p class="prose">
+    Information Technology diploma student at Government Polytechnic, Palanpur. This Astro
+    foundation shell hosts verified tokens, base-agnostic routing, and build-time evidence gates
+    before project content is published.
+  </p>
+
+  <section class="card" aria-labelledby="shell-routes-heading">
+    <h2 id="shell-routes-heading" style="font-size: 28px;">Planned Routes</h2>
+    <p class="prose" style="margin-top: 6px;">
+      Every planned route is live as a non-indexed stub with zero placeholder links.
+    </p>
+    <ul class="route-list">
+      <li>
+        <a class="route-card" href={withBase('/work/')}>
+          <strong>Work Index</strong>
+          <div class="page-kicker" style="margin: 4px 0 0;">/work/ &middot; 8 planned studies</div>
+        </a>
+      </li>
+      <li>
+        <a class="route-card" href={withBase('/decisions/')}>
+          <strong>Engineering Decisions</strong>
+          <div class="page-kicker" style="margin: 4px 0 0;">/decisions/ &middot; Not yet published</div>
+        </a>
+      </li>
+      <li>
+        <a class="route-card" href={withBase('/about/')}>
+          <strong>About</strong>
+          <div class="page-kicker" style="margin: 4px 0 0;">/about/ &middot; Not yet published</div>
+        </a>
+      </li>
+      <li>
+        <a class="route-card" href={withBase('/colophon/')}>
+          <strong>Colophon &amp; Tokens</strong>
+          <div class="page-kicker" style="margin: 4px 0 0;">/colophon/ &middot; Token showcase</div>
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="stub-projects-heading">
+    <h2 id="stub-projects-heading" style="font-size: 28px;">Case Study Stubs (8)</h2>
+    <ul class="route-list">
+      {
+        PLANNED_WORK_STUBS.map((stub) => (
+          <li>
+            <a class="route-card" href={withBase(`/work/${stub.slug}/`)}>
+              <strong style={`color: var(${stub.inkVar});`}>{stub.name}</strong>
+              <div class="page-kicker" style="margin: 4px 0 0;">
+                Not yet published
+              </div>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</BaseLayout>

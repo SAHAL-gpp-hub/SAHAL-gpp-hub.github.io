@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { withBase } from '../../lib/paths';
+import { PLANNED_WORK_STUBS, type PlannedWorkStub } from '../../data/routes';
+
+export function getStaticPaths() {
+  return PLANNED_WORK_STUBS.map((stub) => ({
+    params: { slug: stub.slug },
+    props: { stub },
+  }));
+}
+
+interface Props {
+  stub: PlannedWorkStub;
+}
+
+const { stub } = Astro.props;
+---
+
+<BaseLayout title={`${stub.name} — Not Yet Published`}>
+  <p class="page-kicker">/work/{stub.slug}/ &middot; NOT YET PUBLISHED</p>
+  <h1 class="page-title" style={`color: var(${stub.inkVar});`}>{stub.name}</h1>
+  <p class="prose">{stub.summary}</p>
+
+  <section class="card" aria-labelledby="stub-status-heading">
+    <h2 id="stub-status-heading" style="font-size: 26px;">Publication Status</h2>
+    <p class="prose" style="margin-top: 8px;">
+      Not yet published. Case study evidence, architecture figures, and interactive modules will
+      appear here after Phase 3–6 verification gates pass.
+    </p>
+    <p style="margin-top: 16px;">
+      <a class="btn btn-outline" href={withBase('/work/')}>Back to Work Index</a>
+    </p>
+  </section>
+</BaseLayout>

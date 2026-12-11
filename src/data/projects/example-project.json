@@ -1,0 +1,43 @@
+{
+  "slug": "example-project",
+  "title": "Example Sensor Bridge (Phase 2 Dummy Fixture)",
+  "published": false,
+  "statusChip": {
+    "label": "EXAMPLE",
+    "confirmedBy": "Sahal Mansiya",
+    "confirmedOn": "2026-12-11"
+  },
+  "demo": {
+    "kind": "simulated"
+  },
+  "lastReviewed": "2026-12-11",
+  "linksVerifiedAt": "2026-12-11T08:00:00Z",
+  "contactVerifiedAt": "2026-12-11T08:00:00Z",
+  "claims": [
+    {
+      "id": "EX-001",
+      "text": "Dummy shell fixture validating the build-time evidence schema.",
+      "evidence": "V",
+      "status": "published",
+      "verifiedOn": "2026-12-11",
+      "timeSensitive": false
+    }
+  ],
+  "images": [
+    {
+      "src": "/images/example-poster.svg",
+      "alt": "Example schematic placeholder for schema verification",
+      "category": "poster"
+    }
+  ],
+  "models3d": [],
+  "timeSensitiveMetrics": [],
+  "links": [
+    {
+      "label": "Work Index",
+      "url": "/work/",
+      "kind": "internal",
+      "verifiedAt": "2026-12-11T08:00:00Z"
+    }
+  ]
+}

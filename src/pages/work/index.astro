@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { withBase } from '../../lib/paths';
+import { PLANNED_WORK_STUBS } from '../../data/routes';
+---
+
+<BaseLayout title="Work — Sahal Mansiya (Not Yet Published)">
+  <p class="page-kicker">/work/ &middot; NOT YET PUBLISHED</p>
+  <h1 class="page-title">Work Index</h1>
+  <p class="prose">
+    Case study pages are scaffolded as non-indexed stubs while the content schema and evidence gate
+    are verified in Phase 2.
+  </p>
+
+  <ul class="route-list">
+    {
+      PLANNED_WORK_STUBS.map((stub) => (
+        <li>
+          <a class="route-card" href={withBase(`/work/${stub.slug}/`)}>
+            <strong style={`color: var(${stub.inkVar});`}>{stub.name}</strong>
+            <p class="prose" style="font-size: 14px; margin-top: 6px;">
+              {stub.summary}
+            </p>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</BaseLayout>

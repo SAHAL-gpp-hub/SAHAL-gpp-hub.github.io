@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../lib/paths';
+---
+
+<BaseLayout title="404 — Page Not Found">
+  <p class="page-kicker">404 &middot; NOT FOUND</p>
+  <h1 class="page-title">Page not found</h1>
+  <p class="prose">
+    The requested path does not exist on this site. Return to the main shell or the Work Index.
+  </p>
+  <p style="margin-top: 20px; display: flex; gap: 12px; flex-wrap: wrap;">
+    <a class="btn btn-outline" href={withBase('/')}>Home</a>
+    <a class="btn btn-outline" href={withBase('/work/')}>Work Index</a>
+  </p>
+</BaseLayout>

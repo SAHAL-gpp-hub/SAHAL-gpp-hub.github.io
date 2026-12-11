@@ -1,0 +1,17 @@
+name: Nightly Demo Health Check (Stub)
+
+on:
+  workflow_dispatch:
+  # Schedule enabled after live case-study links are published in Phase 5+:
+  # schedule:
+  #   - cron: '0 3 * * *'
+
+permissions:
+  contents: read
+
+jobs:
+  health-stub:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Placeholder status
+        run: echo "Nightly demo health check stub — no live external demo URLs published in Phase 2 shell."

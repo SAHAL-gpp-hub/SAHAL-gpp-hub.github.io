@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../lib/paths';
+---
+
+<BaseLayout title="About — Not Yet Published">
+  <p class="page-kicker">/about/ &middot; NOT YET PUBLISHED</p>
+  <h1 class="page-title">About</h1>
+  <p class="prose">
+    Information Technology diploma student at Government Polytechnic, Palanpur. Full profile copy is
+    not yet published in this Phase 2 shell.
+  </p>
+  <p style="margin-top: 20px;">
+    <a class="btn btn-outline" href={withBase('/')}>Return to Home</a>
+  </p>
+</BaseLayout>

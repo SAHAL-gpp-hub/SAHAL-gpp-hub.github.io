@@ -1,0 +1,25 @@
+{
+  "name": "portfolio-next",
+  "version": "0.1.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "check:evidence": "node --experimental-strip-types scripts/check-evidence.ts",
+    "test:evidence": "node --experimental-strip-types --test scripts/check-evidence.test.ts",
+    "test:tokens": "node scripts/check-tokens.mjs",
+    "test:bases": "node scripts/check-bases.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "3.7.7",
+    "astro": "7.5.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "typescript": "6.0.3"
+  }
+}

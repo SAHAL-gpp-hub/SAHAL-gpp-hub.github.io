@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../lib/paths';
+---
+
+<BaseLayout title="Engineering Decisions — Not Yet Published">
+  <p class="page-kicker">/decisions/ &middot; NOT YET PUBLISHED</p>
+  <h1 class="page-title">Engineering Decisions</h1>
+  <p class="prose">
+    Not yet published. Source-backed architectural decisions and trade-off entries will populate
+    from verified content collections in Phase 3.
+  </p>
+  <p style="margin-top: 20px;">
+    <a class="btn btn-outline" href={withBase('/')}>Return to Home</a>
+  </p>
+</BaseLayout>
