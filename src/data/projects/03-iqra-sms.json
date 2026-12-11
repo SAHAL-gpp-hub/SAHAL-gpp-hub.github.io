@@ -10,7 +10,7 @@
   "pattern": "double-rule",
   "published": true,
   "verifiedCommit": "2ae116f",
-  "repoWithheldNote": "Public source link withheld pending Critical S2 security remediation and CI repair.",
+  "repoWithheldNote": "Public source link withheld pending security remediation and CI repair.",
   "statusChip": {
     "label": "PROTOTYPE",
     "confirmedBy": "Sahal Mansiya",
@@ -51,7 +51,7 @@
   ],
   "limitations": [
     "HEAD 2ae116f CI fails Lint frontend and 2 backend tests (users_role_check); frontend auth.js stores tokens in sessionStorage.",
-    "Public Vercel URL is SSO-protected and source links stay withheld until S2 remediation completes."
+    "Public Vercel URL is SSO-protected and source links stay withheld until security remediation completes."
   ],
   "stack": ["FastAPI", "PostgreSQL 15", "SQLAlchemy", "React 19", "Pytest"],
   "images": [

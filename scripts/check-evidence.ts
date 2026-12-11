@@ -256,6 +256,22 @@ export function validateProjectRecord(
   return { errors, warnings };
 }
 
+export function scanTextFilesForForbiddenTerms(rootDir: string, relPaths: string[]): string[] {
+  const errors: string[] = [];
+  for (const rel of relPaths) {
+    const abs = path.join(rootDir, rel);
+    if (!fs.existsSync(abs)) continue;
+    const content = fs.readFileSync(abs, 'utf8');
+    for (const rule of FORBIDDEN_PATTERNS) {
+      const match = content.match(rule.pattern);
+      if (match) {
+        errors.push(`[Rule 9] ${rel}: forbidden term "${match[0]}" (${rule.label}) found in source.`);
+      }
+    }
+  }
+  return errors;
+}
+
 export function runEvidenceGate(projectsDir: string, options: ValidationOptions = {}): ValidationResult {
   const files = fs
     .readdirSync(projectsDir)
@@ -271,6 +287,20 @@ export function runEvidenceGate(projectsDir: string, options: ValidationOptions 
     allErrors.push(...res.errors);
     allWarnings.push(...res.warnings);
   }
+
+  const repoRoot = path.resolve(projectsDir, '../../..');
+  allErrors.push(
+    ...scanTextFilesForForbiddenTerms(repoRoot, [
+      'src/data/decisions.ts',
+      'src/pages/index.astro',
+      'src/pages/decisions.astro',
+      'src/pages/about.astro',
+      'src/pages/contact.astro',
+      'src/pages/colophon.astro',
+      'src/pages/work/index.astro',
+      'src/pages/work/[slug].astro',
+    ]),
+  );
 
   return { errors: allErrors, warnings: allWarnings };
 }

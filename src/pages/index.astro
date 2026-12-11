@@ -54,8 +54,7 @@ const domainSummary = stageLabels
     <p class="page-kicker">SELECTED WORK</p>
     <h2 id="selected-work-heading" class="section-title">Flagship Systems</h2>
     <p class="prose">
-      Verified repository commits, status chips confirmed from Phase 0 evidence, and explicit
-      runtime limits.
+      Verified repository commits, confirmed status chips, and explicit runtime limits.
     </p>
 
     <div class="stage-list">
@@ -179,6 +178,9 @@ const domainSummary = stageLabels
             </div>
             <p class="prose" style="font-size: 14px;">
               {data.tagline}
+            </p>
+            <p class="limit-note">
+              <strong>Limit:</strong> {data.limitations[0]}
             </p>
             <div class="actions-row">
               {data.links.map((link) => (

@@ -10,7 +10,7 @@
   "pattern": "dotted-threshold",
   "published": true,
   "verifiedCommit": "a990ce4",
-  "repoWithheldNote": "Source and live UI URL withheld pending accuracy and client-key remediation (TW-002 / S-TW1).",
+  "repoWithheldNote": "Source and live UI URL withheld pending accuracy and client-key remediation.",
   "statusChip": {
     "label": "PROTOTYPE",
     "confirmedBy": "Sahal Mansiya",

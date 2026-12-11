@@ -32,7 +32,7 @@
     },
     {
       "id": "ET-002",
-      "text": "Clean-machine Gradle build and device screenshots are planned for Phase 4/8.",
+      "text": "Clean-machine Gradle build and device screenshots are planned for upcoming release verification.",
       "evidence": "U",
       "status": "planned"
     }

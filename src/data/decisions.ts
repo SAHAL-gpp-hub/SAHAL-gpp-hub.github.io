@@ -29,7 +29,7 @@ export const VERIFIED_DECISIONS: readonly DecisionEntry[] = [
     alternativeRejected:
       'Continuous 3.3 V rail supply or sampling on ADC2 channels alongside active Wi-Fi.',
     limit:
-      'Monitor-only loop without moisture calibration curves for specific soil types or auto-watering.',
+      'Monitor-only loop without moisture calibration curves for specific soil types or automatic watering.',
     codeLabel: 'living_plant_esp32.ino@5838175',
     codeUrl:
       'https://github.com/SAHAL-gpp-hub/living-plant/blob/5838175/firmware/living_plant_esp32/living_plant_esp32.ino#L35-L47',
@@ -89,7 +89,7 @@ export const VERIFIED_DECISIONS: readonly DecisionEntry[] = [
       'Public demo is SSO-gated, HEAD 2ae116f CI fails 2 backend tests + lint, and auth.js uses sessionStorage.',
     codeLabel: 'Source withheld pending security remediation',
     codeUrl: null,
-    withheldReason: 'Withheld pending Critical S2 remediation and CI fix.',
+    withheldReason: 'Withheld pending security remediation and CI repair.',
   },
   {
     id: 'HC-DEC-01',
